@@ -1,0 +1,181 @@
+# LOG.md — what each prompt produced and what he said. Newest at the top.
+
+## 12 Nov 2026 — "next" (block 12 done)
+- Block 12 done → handed block 13 (Lactation 286–290 · MMR/PNMR 291 to end of book) on master v10. No complaint. Last block; end page unknown, told him to stop at end of perinatal mortality chapter.
+
+## 12 Nov 2026 — "done next" (block 11)
+- Block 11 done → handed block 12 (IOL 253–257 · CS 278–283) on master v10. No complaint.
+
+## 12 Nov 2026 — "btw.. you don't have to tell gemini to include everysingle thing.. only important high yield stuff" (after block 11 handed)
+- Master v10: COVERAGE, story length and nothing-missed are now HIGH-YIELD ONLY (skip trivia, about half a screen per page). Reverses the v4 "every point" rule for low-yield detail only; important lists still complete. Blocks rebuilt, check ok; fix-timeline.md updated.
+
+## 12 Nov 2026 — "done next" (block 10, after fix-timeline repair)
+- Block 10 done → handed block 11 (Physiology 6–9, diagnosis 15–17, high risk/minor ailments/USG 27–34, 3 parts) on master v9. No new complaint.
+
+## 12 Nov 2026 — block 10 answer pasted: "i do not feel satisfactory for this explaination"
+- Read it: physiology half = list wearing arrows (HR falls → PR normal → SV rises → CO falls; plasma falls → so Hb stable) = FAKE causes + rows of numbers; care half = to-do list; risk factors got invented reasons; decision path 9 lines; SBA Q1 a number quiz. → master v9 (NO FAKE ARROWS, TIMELINES, ROUTINE CARE, decision path >=12, patient-stem SBAs), blocks rebuilt, check.sh ok. Repair prompt `fix-timeline.md` for the block-10 chat. Blocks 11 and 13 have the same timeline risk and now carry v9.
+
+## 11 Nov 2026 — "done next" (block 9, no complaint)
+- Block 9 done on master v8 with no complaint → handed block 10 Puerperium (233–238 · 239–243). Prompt left as is (trim of duplicates offered, he didn't ask). chart: 233 physio/235 management → 239; 239 disorders/240 pyrexia → 244 ✗ ✓.
+
+## 11 Nov 2026 — "done next"
+- Block 8 done (after repair v3) → handed block 9 Infections (rubella, herpes, GBS 111–113 · HIV 114–121) on master v8. Caught on re-read before he used it: backslashes `\"` showing in the CHECK line → fixed; LINKS in blocks 9/11/12/13 claimed MCQ topics (breastfeeding, heart disease, post-term, puerperium, HIV) as SAQ-studied → removed. check.sh ✅; chart: 111 rubella/112 herpes+GBS → 114 HIV; 114–121 → next 122 Process of labour (MCQ, block 2/3) ✓.
+
+## 11 Nov 2026 22:5x — "the 'အဘယ်ကြောင့်ဆိုသော်' makes things longer… overlapping… i love saq explanation type… learn and fix" (pasted a Gemini SAQ diabetes answer + the SBA answers)
+- Read his sample: spoken Myanmar, road chain first then walked, one new step per sentence. → master v8 (STYLE line, no-repeat rule, THE ROAD rule copied from OG-SAQ-topic l.44, SBA answers one compact line). `fix-explain.md` v3 (adds style + compact SBA answers).
+
+## 11 Nov 2026 22:3x — pasted the fixed story + decision path/tables: "i don't want '(see part 4)'. i wanna read fully… i don't really read [tables/numbers]… traps if short… decision path: i read if-this-then-this, skip 'do this' — only add what to do for high yield"
+- The v6 story WAS the right shape (cause→effect). Mistake: v6 let facts leave the story with "(see part 4)" — he skips part 4. → master v7: story complete (every list item/number/class with its own because, no pointers), numbers part dropped, look-alike tables short, traps = one short sentence, decision path = "If → then", "→ do … (not …)" only on ⭐. Parts 8. `prompts/fix-explain.md` v2 for the block-8 chat.
+
+## 11 Nov 2026 22:2x — pasted Gemini's block-8 answer: "the explanation part has more facts than explanation… i first need to understand… ahhh cuz of this, these happen"
+- Read the paste: part 2 paragraphs are fact streams (e.g. the haemodynamics paragraph: CO, HR, SV, BP, murmurs, ECG in a row; the labour paragraph lists autotransfusion + IVC + 2 weeks). Gemini obeyed v5's "every COVERAGE item goes into the story". Parts 3–9 were fine (decision path with RULEs, sweep, SBAs good).
+- → master v6 (story = cause→effect chains only, BAN on fact-listing, ≤3 new facts, worked placenta→meconium shape; lists moved into part 4). `prompts/fix-explain.md` = repair for the block-8 chat (and 1–7 if he wants). Test: walked his complaint paragraph through v6 → it must become because→so→which makes.
+
+## 11 Nov 2026 — "done next"
+- Block 7 done → handed block 8 Post-term (62–65) + heart disease (95–101). check.sh ✅, page chart read: 62 Post term→66 Preterm(SAQ) ✓, 95 Heart→102 DM(SAQ) ✓.
+
+## 11 Nov 2026 — "high head term is 172. precipitated labour is 170. look.. 3rd title from below = 3rd page number from below.. make a chart so you don't mismatch.. recheck up to down and down to up"
+- He was right, I was wrong (and I told him I'd checked). Contents page 3 is tilted: the number column sits ~40px ABOVE its title at the bottom. I paired by height → one row off. Truth: Prolonged 165 · Obstructed 168 · Precipitated 170 · HIGH HEAD 172 ✗ · Pelvic assessment/CPD 174 · VBAC 178 (the cut-off number from 8 Nov). Block 7 labels were wrong; pages 172–173 excluded was luckily right.
+- Fix: one source of truth `CONTENTS` in build-sba.py (start page, title, status) → XPAGES / SAQ_DONE / MCQ_PAGES derived, `PAGE-MAP.md` generated, check.sh prints a per-block chart and warns on MCQ pages in no block. Block 7 = 165–171 (prolonged, obstructed, precipitated) + 174–177 (pelvic assessment/CPD); 172–173 high head at term ✗; VBAC = 178. Re-checked every other block against the photos top-down and bottom-up: 1–6, 8–13 correct. Found: pages 217–221 (secondary haemorrhage, retained placenta) are in NO block — counted SAQ-done with PPH; ask him.
+
+## 11 Nov 2026 20:4x — "i don't have to do high head at term pg 172.. didn't i told you? didn't your note have this?"
+- Checked his contents photo (IMG_6744): the ✗ is on **Precipitated labour p.172**, not high head at term. High head at term = p.174, Pelvic assessment and CPD = p.178, neither crossed. Block 7 already skips 172–173 (build-sba XPAGES, CUT line, SBA-PLAN). Told him so with the photo evidence; no change to the block.
+
+## 11 Nov 2026 — "done .. next.. i feel like i am not understanding or seeing as we studied in saq.. not understanding the whole flow and i can't make decision and choices.. am i tripping or your prompt need fixing?"
+- Block 6 done. Diagnosis: v4 pushed coverage (tables, sweep, 9 parts, story cut to ~1 screen per 4 pages) and took away the SAQ-style flow; MCQ needs DECISIONS (clue → first step → next → why not the other option). → master v5, handing block 7.
+- Done: OG-SBA-block v5 (story = clinical journey ~1 screen/2 pages; part 3 = 🧭 DECISION PATH; every SBA answer ends RULE:). check.sh + REVIEW Q10. `prompts/fix-decisions.md` = optional repair for the block-6 chat. check.sh ✅. 20:30.
+
+## 11 Nov 2026 18:2x — "done next.. i won't be reading the textbook again.. gemini's reply gotta have every important mcq point.. classifications in FULL, not one point and skip.. you think and update the prompt"
+- Block 5 done. New rule from him: the Gemini reply is his ONLY source now (no book re-read). Master → v4: full classifications/lists/criteria, nothing-missed sweep. Rebuilt; handing block 6.
+- Done: OG-SBA-block v4 (COVERAGE rule, part 4 = all classifications in full, part 7 = NOTHING MISSED page sweep before the SBAs, SBAs 15→10, ~30 min). check.sh needs the new phrases, REVIEW Q9, ME.md 🔴 entry, `prompts/fix-sweep.md` (optional gap-fill for old chats 1–5). check.sh ✅. Time 19:22 — block 5 took ~65 min; 6–13 = 8 blocks left, behind plan.
+
+## 11 Nov 2026 — "done.. next"
+- Block 4 done → handed block 5 Face/brow/transverse/unstable lie (p.192–200, one part). check.sh ✅, REVIEW walked.
+
+## 11 Nov 2026 — "done next."
+- Block 3 done → handed block 4 Fetal monitoring + partograph (p.151–164, two parts). check.sh ✅, REVIEW walked.
+
+## 11 Nov 2026 16:34 — "studyprompt: 2/13 done. next"
+- Block 2 done → handed block 3 Labour part 2 (p.132–146, two parts). No heading given, START left empty. check.sh ✅, REVIEW walked.
+
+## 11 Nov 2026 — he'll type "studyprompt: 2/13 done. next" (no heading)
+- Block 3 no longer needs the cut-off heading: START optional, default = start top of p.132, teach a split section whole. SBA-PLAN says: just hand the next block, no questions.
+
+## 11 Nov 2026 — "i should move to the next chat … how do i say … you prepare for it"
+- Pre-built blocks 4–13 from the master (BLOCKS table in build-sba.py); 3 waits for the heading block 2 cut off at.
+- check.sh now checks every part ≤10 photos, no ✗ page, no SAQ-done page, no page in two blocks (sets in build-sba.py; spot-tested 46/172/185 are caught).
+- `SBA-PLAN.md` = handover (loop, status, blocks); CLAUDE.md top line points to it. Told him what to type in the new session, opened in `study prompts/`.
+
+## 11 Nov 2026 — "checkpoint is for YOU … u sure that's the prompt or u still wanna change it?"
+- Reviewed the master honestly; found 7 flaws (story "NO questions" vs opening why-question; English sentence shapes pull to English; Burmese reply too long → cut mid-SBA; no ⭐ most-asked; SBA mix asked drug/dose for anatomy pages; "6 hours" goes stale; next/fast/mixed useless with one chat per block).
+- Master OG-SBA-block.md → v3 template with {FIELDS}; `build-sba.py` builds blocks 01, 02; `check.sh` now builds + checks parts cover the range with no gap and ≤10 each (negative-tested); `REVIEW.md` = my 8-question walk. Handed block 2 rebuilt.
+
+## 11 Nov 2026 — "give me the new prompt" → handed OG-SBA-02-Labour1 v2 whole (check.sh ✅).
+
+## 11 Nov 2026 — Labour 1 came back in ENGLISH. His words: "didn't you tell to explain in myanmar? … make checkpoints … log after each message"
+- Cause: Myanmar was only in brackets + rules; the prompt is English-heavy (English SBA stems) and Gemini followed that.
+- Fix: 🔴 LANGUAGE line right after his opening lines + a CHECK line Gemini prints last. OG-SBA-block v2, 01-APH v3, 02-Labour1 v2. `prompts/fix-myanmar.md` for the open chat.
+- Checkpoints for me: `prompts/check.sh` (must ✅ before any SBA prompt goes out); CLAUDE.md now says log after every message.
+
+## 11 Nov 2026 — APH done → 2/13 Labour part 1 p.122–131
+- Changed split to fit 10 photos: block 2 = 122–131 (one message), block 3 = 132–146 (two parts). `prompts/OG-SBA-02-Labour1.md` v1.
+
+## 11 Nov 2026 — Gemini only takes 10 photos at a time
+- APH prompt → v2: part 1 p.35–39, part 2 p.40–45. Every later block: split ≤10 by topic.
+
+## 11 Nov 2026 — SBA one by one (his call): block 1/13 APH p.35–45
+- He wants it like SAQ: one tailored prompt per block, new chat, "done next". → `prompts/OG-SBA-01-APH.md` v1 (no "next/mixed" commands; "more" only). Next: 2/13 labour p.122–134.
+
+## 11 Nov 2026 (14:40) — SAQ done → MCQ (SBA) paper, 6 hours left
+- Contents photos IMG_6744/6745. ✗ = not taught: 10, 46, 108, 147, 172, 244–250, 284. Minus SAQ topics → ~150 pages left.
+- Corrected map (from page 4 tilt): Breech 185, ECV 187, vaginal breech 191, Face 192, Brow 195, Transverse 196, Unstable lie 198, OP 201, Cord prolapse 207.
+- `prompts/OG-SBA-block.md` v1: one reply per block (no MISSED stop), why-story short, stem→answer, look-alikes, numbers, traps, 15 SBAs with answers below. Commands: next / fast / more / mixed.
+- 13 blocks by MCQ yield: 1 APH 35–45 · 2 labour 122–134 · 3 labour 135–146 · 4 CTG+partograph 151–164 · 5 face/brow/lie 192–200 · 6 OP+cord prolapse 201–211 · 7 abnormal progress 165–171 + high head/CPD 174–VBAC · 8 heart 95–101 + post term 62–65 · 9 infections 111–121 · 10 puerperium 233–243 · 11 physiology 6–9, diagnosis 15–17, high risk 27, minor ailments 28–30, USG 31–34 · 12 IOL 253–257 + CS 278–283 · 13 lactation 286–290 + vital stats 291–end.
+- Didn't know what his slash ticks mean (not ✗, not "done") — asked.
+
+## 11 Nov 2026 — Scar/VBAC done → all 14 topics studied → REVISE
+- VBAC start page was cut off in his contents photo; told him p.179–184 (find the heading). Own it next time: check a range is readable before handing it out.
+- `prompts/OG-SAQ-revise.md` v1: all chains on one page in topic order, mock SAQ paper (10 Q, answers below), 20 numbers, 15 traps; "next" = new paper, "weak: <topic>" = 3 more.
+
+## 11 Nov 2026 — Episiotomy/Forceps/Vacuum done → LAST: One scar + VBAC + rupture
+- `prompts/OG-SAQ-Scar-VBAC.md` v1 (two batches: VBAC pages, then 228–232). After this all 14 SAQ topics have a prompt.
+
+## 11 Nov 2026 — Breech done → Episiotomy + Forceps + Vacuum (p.258–277)
+- `prompts/OG-SAQ-Episiotomy-Forceps-Vacuum.md` v1 (three batches by topic). Next, last: One LSCS scar + VBAC (p.~180–184) + uterine rupture p.228–232.
+
+## 11 Nov 2026 — PPH + inversion done → Breech (p.185–191)
+- `prompts/OG-SAQ-Breech.md` v1 (one batch). Next: Episiotomy p.258–265 + Forceps 266–271 + Vacuum 272–277.
+
+## 11 Nov 2026 — Twin done → PPH + inversion (p.212–227)
+- `prompts/OG-SAQ-PPH.md` v1 (two batches 212–221, 222–227; one story, own SAQs each). Next: Breech p.185–191.
+
+## 10 Nov 2026 — Preterm done → Twin (p.50–61)
+- `prompts/OG-SAQ-Twin.md` v1 (template v3; two batches 50–59, 60–61). Next: PPH p.212–216 + inversion p.222–227.
+
+## 9 Nov 2026 — DM done → Preterm/PROM (p.66–73)
+- `prompts/OG-SAQ-Preterm.md` v1 (template v3; one batch, 8 pages). Next: Twin p.50–61.
+
+## 9 Nov 2026 — Anaemia done → DM (p.102–107)
+- `prompts/OG-SAQ-DM.md` v1 (template v3; one batch, 6 pages). Next: Preterm/PROM p.66–73.
+
+## 9 Nov 2026 — PE + eclampsia done → Anaemia (p.88–94)
+- He finished PE/eclampsia (no feedback on the v3 prompt — assume it worked). Next by the
+  order: Anaemia → `prompts/OG-SAQ-Anaemia.md` v1 (template v3; one batch, 7 pages; links to
+  AN care + PE + PPH). Then DM p.102–107.
+
+## 8 Nov 2026 — AN care: "YOUR TURN" came without an answer
+- Gemini gave the own-try SAQ (one-scar booking visit, 3+3+4) and waited. He: *"i want it to
+  include answer as i won't look at it and i'll try to answer it myself... also for the mcq"*.
+- → template v3 + PE v3: question → "⬇️ ANSWER BELOW" → full answer with chain/unzip; MCQ
+  answers in the same reply. New `prompts/fix-give-answers.md` for the open chat.
+- Pattern: he self-tests by covering — never make him wait on Gemini for an answer.
+
+## 8 Nov 2026 — AN care Gemini answer → memory chains ("zip / unzip")
+- Model SAQ answers + Teacher's Note were good, but the note left lists ("birth plan,
+  complication readiness, breastfeeding") = "a bunch of list which i def can't think in flow".
+- He wants: a short ".rar" chain of keywords, each LINKED to the next (so he can walk it and
+  nothing is missed), then the unzip = each keyword → its full points. And memorizing taught
+  WHILE explaining, from the start: *"i don't have anytime left to chill and read.. i gotta
+  read and cram fast"*.
+- → `OG-SAQ-topic.md` v2 (🧠 chain + 📂 unzip after every model answer, chains written inside
+  the story at each list, cheat sheet = all chains). `OG-SAQ-PE.md` v2. New
+  `add-memory-chains.md` for the AN care chat already open.
+- ❓ Next: are Gemini's arrows real reasons, or just words with arrows between them?
+
+## 8 Nov 2026 — OG · SAQ list · AN care first
+- Class SAQ list (Telegram, 8 Nov): One LSCS scar, VBAC, Twin, Breech, PE, AN care, Preterm
+  labour, Uterine inversion, PPH, Episiotomy, Forceps, Vacuum, Anaemia in pregnancy, DM in
+  pregnancy. He studies all from the Essential theory book, AN care first.
+- New template `prompts/OG-SAQ-topic.md` v1 (from OG-book-chapter v6): same flow story +
+  MISSED:, then "how they ask it", SAQ skeletons, model answers written like exam handwriting
+  with marks, one SAQ he writes himself for Gemini to mark. MCQs cut to 8, OSCE dropped.
+- Book contents (his photos, 8 Nov) → SAQ list pages: PE 74–87 · Anaemia 88–94 · DM 102–107 ·
+  Preterm/PROM 66–73 · Twin 50–61 · PPH 212–216 · Inversion 222–227 · Breech 185–191 ·
+  Episiotomy 258–265 · Forceps 266–271 · Vacuum 272–277 · VBAC after p178 (number cut off in
+  photo)–184 + uterine rupture 228–232 for scar. Order chosen: PE → Anaemia → DM → Preterm →
+  Twin → PPH + inversion → Breech → Episiotomy/Forceps/Vacuum → LSCS scar/VBAC.
+- AN care done → next PE: `prompts/OG-SAQ-PE.md` (two batches 74–83, 84–87; links back to AN care).
+- ❓ Next: did the story flow (v6 rules)? Were the model answers the length his paper wants?
+
+## 2 Nov 2026 — OG · HIV in pregnancy (Essential p.114–119)
+- v1 (13 numbered parts) → he will read the book after Gemini → v2 added page refs + stop for
+  "MISSED:" → he: *"i don't wanna edit"* → full block.
+- Gemini's answer was accurate with page refs, but **13 separate sections broke his flow**:
+  *"i keeps reading and everyting makes sense… not 13 seperate sessions."* → flow-story format.
+- Gemini forced the mnemonic "CARS" (R = "Risks reduced by safer infant feeding"). → rule:
+  only famous/real mnemonics.
+- Good catch by Gemini worth keeping: four-pronged approach (p.115) ≠ four PMTCT
+  interventions (p.116).
+- Merged into `prompts/OG-book-chapter.md` v4 on top of his own prompt + OG-PROMPT v3 (the
+  coach had first written one from scratch and ignored his — fixed).
+- Rescue prompt run → story came back, but **(p.114) after every sentence, 🔑/🔗 markers,
+  "So far" + bare "Q3, Q4" labels** between steps. He: *"i don't like those page numbers
+  popping up"* · *"feels like distruption of flow."* → v6: story is plain sentences only,
+  each paragraph opens with the last one's "why", all extras after the story, pages only in
+  the book checklist. Rescue prompt → v2.
+- ❓ Next: does v6 finally read in flow? Does Gemini still add its IMG_xxxx source chips
+  (its own feature — may not be switchable off)?
+
+## 18 Nov 2026 — Child (Paediatrics) starts
+- 10:06 He sent the contents pages of his two Child books (theory "Child SIO new" + "Pediatric
+  OSCE" guide). Saved to `CHILD-BOOKS.md`. Asked which exam / where to start. No prompt yet.
