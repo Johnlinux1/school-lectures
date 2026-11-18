@@ -4,6 +4,8 @@ You have landed in the folder that turns Sky's medical school lecture decks into
 material. Everything you need is here. **Do not ask him to re-explain his own system** —
 he has typed it out several times already and it is all written down below.
 
+> 🔴 **GitHub: PRIVATE `Johnlinux1/school-lectures`, text only** (photos/PDFs/`output/` git-ignored, `.telegram_env` never). Gemini prompts live in `study prompts/` (its own CLAUDE.md). **Mac: run `./sync.sh` first** — merges phone/cloud `claude/*` branches into main.
+
 ---
 
 ## ⚡ FIRST ACTIONS — do these before you reply to him

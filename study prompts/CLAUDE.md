@@ -26,16 +26,16 @@ kind of study (OG book chapter, lecture deck, OSCE skill station, Forensic, …)
   Then walk `prompts/REVIEW.md` (8 questions). (11 Nov: Gemini answered in English; he asked for
   a flawless master.)
 - 🔴 **His own sentences stay.** The templates are built on his prompt
-  (`../school lectures/GEMINI-PROMPT.md`, lesson #13). Add to it; never replace his lines.
+  (`../GEMINI-PROMPT.md`, lesson #13). Add to it; never replace his lines.
 - **Test the fix against his complaint before sending**: would THIS prompt have produced the
   answer he wanted? Walk it through. If not, it isn't ready.
 - Simple English in chat. Short reply: the block, then 2–3 lines on how to use it.
-- Lessons from the lecture pipeline live in `../school lectures/TASTE.md` (80 KB — **grep it**,
+- Lessons from the lecture pipeline live in `../TASTE.md` (80 KB — **grep it**,
   don't read it whole). Relevant: #13 his prompt · #24 photos in order · #25 ~10 pages a batch ·
   #30 never guess a missing photo · #34 one chat per chapter · #36 paste the whole prompt every
   batch · #73 never average two sources · #77 long form of every short form · #84 OG prompt ·
   #88 Telegram exam radar.
 - Done prompts can go to Telegram topic `school` (`tg-push -t school <file>`) if he asks.
-- 🔴 **GitHub: PRIVATE repo `Johnlinux1/study-prompts` only (his OK, 18 Nov). Never make it public.**
-  On phone/cloud: commit + push your branch; `../school lectures/` and `obsidia/` are NOT there — say so, don't guess.
-  On the Mac: run `./sync.sh` first — merges cloud `claude/*` branches into main, pushes, deletes them.
+- 🔴 **GitHub:** this folder lives inside `school lectures/` — PRIVATE repo `Johnlinux1/school-lectures`
+  (his OK, 18 Nov). Never make it public. Photos/PDFs/built pages are git-ignored: on phone/cloud
+  you have the text only — say so, don't guess. Mac: run `../sync.sh` first (merges cloud `claude/*` branches).

@@ -5,7 +5,7 @@
 no questions between steps. Each paragraph opens with the "why" the last one raised. All
 extras moved after the story. (v5 still felt like "distruption of flow" — page refs, 🔑/🔗
 markers, "So far" + Q1/Q2 lines broke every paragraph.)
-v4: built on his own prompt + `../school lectures/OG-PROMPT.md` v3, one story instead of 13
+v4: built on his own prompt + `school lectures/OG-PROMPT.md` v3, one story instead of 13
 sections, book gap-hunt ("MISSED:") before the tests.
 **Use:** one Gemini chat per chapter. Paste the whole block with the photos (~10 pages max per
 message; for a longer chapter send the rest later in the same chat with "continue").

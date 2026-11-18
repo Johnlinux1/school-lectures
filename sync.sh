@@ -1,5 +1,5 @@
 #!/bin/zsh
-# sync.sh — bring phone/cloud Claude work home. Run on the Mac: ./sync.sh
+# sync.sh — bring phone/cloud Claude work home (school-lectures repo). Run on the Mac: ./sync.sh
 # Pulls main, merges every claude/* branch the cloud made, pushes main, deletes those branches.
 set -e
 cd "${0:A:h}"
