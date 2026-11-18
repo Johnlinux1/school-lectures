@@ -5,7 +5,7 @@ which explains them in Myanmar. This project makes that prompt better every time
 kind of study (OG book chapter, lecture deck, OSCE skill station, Forensic, …).
 
 > 🔴 **Pages: `PAGE-MAP.md` is the truth** (11 Nov: I mis-paired the tilted contents photo; check.sh prints a chart — read it).
-> 🔴 **NOW (11 Nov 2026): OG MCQ cram — read `SBA-PLAN.md` first.** It has the loop, status and blocks.
+> 🔴 **NOW (18 Nov 2026): Child — `CHILD-BOOKS.md` + `prompts/CHILD-*.md`.** (OG MCQ cram plan: `SBA-PLAN.md`.)
 
 ## Every session, in order
 1. **Read `ME.md`** — how he learns. Then the newest entries in `LOG.md`.

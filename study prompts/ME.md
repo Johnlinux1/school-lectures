@@ -14,6 +14,9 @@ Each line: what's true · where it came from. Update it when he teaches you some
 - 11 Nov: SAQ topics done → **OG MCQ (SBA) paper**, 6 hours left → `prompts/OG-SBA-block.md`
   (one reply per block, plan in `LOG.md`).
 
+- 18 Nov: **Child (Paediatrics)** starts — theory book + Pediatric OSCE guide (`CHILD-BOOKS.md`),
+  templates `prompts/CHILD-theory-batch.md` and `prompts/CHILD-OSCE-history.md`.
+
 ## How he learns best
 - 🔴 **One continuous story, in flow.** Not separate sections. Each idea should explain the next
   so he just keeps reading and it makes sense. Numbers, buzzwords, traps, mnemonics, links go

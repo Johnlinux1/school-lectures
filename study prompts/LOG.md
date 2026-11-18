@@ -179,3 +179,10 @@
 ## 18 Nov 2026 — Child (Paediatrics) starts
 - 10:06 He sent the contents pages of his two Child books (theory "Child SIO new" + "Pediatric
   OSCE" guide). Saved to `CHILD-BOOKS.md`. Asked which exam / where to start. No prompt yet.
+- 10:2x "both at the same time" → two new templates: `prompts/CHILD-theory-batch.md` v1 (one chat per
+  chapter, ≤10 photos a batch, paste the whole block each batch; OG-SBA v10 rules + 2 SAQs with chain/unzip;
+  child numbers = timelines, doses per kg) and `prompts/CHILD-OSCE-history.md` v1 (one case a message:
+  why-story of the history, script English | spoken Myanmar for the mother, 1-min English presentation,
+  8 viva Qs below the line, "mother" role-play + marking). Exam format not told yet → theory teaches for
+  SAQ + SBA together.
+- ❓ Next: is the mother really spoken to in Myanmar in his OSCE? Which exam paper first? Which chapter?
