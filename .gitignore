@@ -1,0 +1,32 @@
+# 🔴 secrets — never commit
+.telegram_env
+.env*
+*_env
+*.key
+# big binaries — photos, scans, slides, video stay on the Mac
+*.jpg
+*.jpeg
+*.JPG
+*.png
+*.PNG
+*.heic
+*.HEIC
+*.pdf
+*.pptx
+*.ppt
+*.mp4
+*.MP4
+*.mov
+*.zip
+*.webp
+images/
+exports/
+raw/
+*pic for gemini/
+pdf & pptx to pic/
+# junk
+.DS_Store
+__pycache__/
+*.pyc
+# built study pages (images baked in, 10-15 MB each) — rebuild with tools/
+output/

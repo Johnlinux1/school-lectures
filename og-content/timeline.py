@@ -1,0 +1,427 @@
+"""OG timeline — the ONE source for the vault's timeline page AND every OG lecture page's 🗺️ strip.
+
+Edit this file, then run:   python3 tools/build_og_timeline.py
+TASTE.md #86: the backbone is the PREGNANCY's own timeline (normal physiology). Lectures hang on it.
+
+Links inside any text:   {id}        → link to that lecture, showing its title
+                         {id:words}  → link to that lecture, showing "words"
+A wrong id stops the build, so a typo can never become a dead link.
+
+➕ Everything here is standard obstetrics, NOT yet checked against his book (Essential OG Notes, Hexagon).
+   Where books differ, write both and say which is which. His book wins — fix it here when he reads it.
+"""
+
+# ── The spine: 6 stations. short = the grey line on a lecture page's 🗺️ strip. ─────────────────
+STATIONS = [
+    dict(
+        key="BUILD", emoji="🌱", name="BUILD", weeks="wk 0–12", label="1st trimester",
+        short="hCG · organs form · booking",
+        tagline="The baby is built. hCG runs the show.",
+        normal=[
+            "**wk 0** LMP — weeks count from the last period, not from sex · EDD = LMP + 9 months + 7 days (Naegele)",
+            "**wk 2** ovulation → fertilised in the tube",
+            "**wk 3** implants in the uterus → starts making **hCG**",
+            "**wk 4** period missed → urine hCG +",
+            "**wk 5 → 6** transvaginal scan (TVS): sac at 5 → heartbeat at 6",
+            "**wk 5–10** organs form (= 3–8 wk after conception) → **the most fragile time**",
+            "**wk 8–10** hCG peaks · the placenta takes over progesterone from the corpus luteum",
+            "**wk 12** uterus rises out of the pelvis → felt above the pubis",
+        ],
+        wrong=[
+            "hCG peaks → **hyperemesis** — worse with {twins:twins} and molar pregnancy (more hCG)",
+            "implants in the tube → **ectopic** — the tube bursts ~6–8 wk",
+            "wrong chromosomes → **miscarriage** — most happen in this window",
+            "organs forming → **drugs, infection, high sugar ({dm:known diabetes}) → anomalies**",
+        ],
+        check=[
+            "**booking visit, before 12 wk** — history, BP, BMI, Hb, blood group + Rh, urine culture, HIV · syphilis · hepatitis B → {anc}",
+            "**dating scan 11–14 wk** — CRL = the most exact age · NT = Down syndrome screen → {img}",
+            "**folic acid** until 12 wk → prevents neural tube defects",
+        ],
+        later="Not on your timetable yet: miscarriage · ectopic · molar pregnancy.",
+    ),
+    dict(
+        key="GROW", emoji="🤰", name="GROW", weeks="wk 13–27", label="2nd trimester",
+        short="anomaly scan · 20-wk BP line · GDM screen",
+        tagline="The baby grows. The mother's body adapts.",
+        normal=[
+            "**fundus** — 12 wk above the pubis → 16 wk halfway → at the umbilicus 20 wk (UK) / 24 wk (Indian books) · later: height in cm ≈ weeks (±2)",
+            "**wk 16–20** first movements (quickening) — multi feels them earlier (~16–18), primi later (~18–20)",
+            "**blood volume ↑** — plasma ↑ ~40–50%, red cells ↑ less → Hb falls by **dilution**",
+            "**progesterone relaxes smooth muscle** → BP dips (lowest mid-pregnancy) · heartburn · constipation · ureters widen",
+            "**placenta hormones** (hPL, cortisol, progesterone) → **insulin resistance** keeps rising",
+            "**viability line** — 24 wk (UK) / 28 wk (older books): before it = miscarriage, after it = preterm birth",
+        ],
+        wrong=[
+            "**wk 20 = the blood-pressure line** — high BP before 20 = chronic HTN (or mole) · after 20 = {hdp:gestational HTN / pre-eclampsia}",
+            "insulin resistance unmasks a weak pancreas → {dm:GDM (gestational diabetes)}",
+            "dilution + iron demand → {anaemia:anaemia}",
+            "widened ureters, urine sits → {minor:pyelonephritis}",
+            "**size ≠ dates** — too big: {twins:twins}, polyhydramnios, wrong dates · too small: growth restriction, oligohydramnios",
+        ],
+        check=[
+            "**anomaly scan 18–22 wk** — the baby's anatomy + where the placenta lies → {img}",
+            "**OGTT 24–28 wk** → GDM → {dm}",
+            "every visit: BP · urine protein · fundal height · fetal heart",
+        ],
+    ),
+    dict(
+        key="READY", emoji="🧳", name="GET READY", weeks="wk 28–36", label="3rd trimester",
+        short="heart peak · praevia bleeds · head turns down",
+        tagline="The baby gets ready to be born. The mother's heart and blood are at their peak.",
+        normal=[
+            "**heart output + blood volume peak** ~30–34 wk",
+            "**clotting factors ↑** — ready to stop bleeding at birth → the blood is 'sticky'",
+            "**lower uterine segment** stretches and thins",
+            "**lungs mature** (surfactant, ~34 wk) · fat laid down",
+            "**baby turns head-down** — most by ~36 wk",
+            "Braxton Hicks (painless tightenings) · cervix starts to soften",
+        ],
+        wrong=[
+            "lower segment stretches under a low placenta → **placenta praevia** bleeds (painless) · placenta peels off early → **abruption** (painful, hard uterus) = {aph:APH}",
+            "heart at its max load → {anaemia:heart disease decompensates} — also in labour and right after birth",
+            "{hdp:pre-eclampsia} peaks → eclampsia, abruption, small baby",
+            "sticky blood → **DVT / PE** → {minor}",
+            "labour or waters before 37 wk → {preterm:preterm labour / PROM}",
+            "not head-down → {breech:breech · face · brow} · {op:transverse lie}",
+            "baby stops moving → {iufd:IUFD}",
+        ],
+        check=[
+            "**Hb again** (~28 wk)",
+            "every visit: BP + urine protein · fundal height · movements",
+            "fetal wellbeing: kick count · CTG · biophysical profile · Doppler → {img}",
+            "preterm coming? → **steroids 24–34 wk** (for the baby's lungs)",
+            "**36 wk: presentation** — breech → **ECV at 36–37 wk** → {breech}",
+        ],
+    ),
+    dict(
+        key="TERM", emoji="⏰", name="TERM", weeks="wk 37–42", label="",
+        short="engages · EDD 40 · IOL 41",
+        tagline="Due. The baby is ready — waiting for labour.",
+        normal=[
+            "**wk 37** term starts · **wk 40** EDD · **wk 42** post-term",
+            "**head engages** — primi ~36–38 wk (fundus drops = lightening) · multi often only in labour",
+            "**cervix ripens** — softer, shorter, moves forward, opens → Bishop score ↑",
+            "oxytocin receptors ↑ · prostaglandins ↑ → labour starts",
+        ],
+        wrong=[
+            "primi with a **high head at term** → think {pelvis:CPD}, placenta praevia, wrong position",
+            "the placenta ages after 40 → {iol:post-term}: less fluid, meconium, fetal distress, {iufd:IUFD}",
+            "high head or wrong lie + waters break → {cord:cord prolapse}",
+        ],
+        check=[
+            "presentation + engagement (fifths of the head felt above the pelvis)",
+            "**wk 41 → offer induction (IOL)** — the Bishop score decides how → {iol}",
+        ],
+    ),
+    dict(
+        key="LABOUR", emoji="🏥", name="LABOUR", weeks="1st → 2nd → 3rd → 4th stage", label="",
+        short="1st → 2nd → 3rd → 4th stage",
+        tagline="3 Ps: Power (contractions) · Passage (pelvis) · Passenger (baby). They must fit.",
+        banner=("🎤 **Conduct Viva — Thu 8 Oct, 9–11 AM.** It is this whole station — start here.", "2026-10-08"),
+        normal=[
+            ("**1st stage** — true labour → cervix fully open (10 cm)", [
+                "latent: slow · cervix softens, opens to 4 cm (old partograph) / 5 cm ({lcg:Labour Care Guide})",
+                "active: faster opening + the head comes down → plot it on the {first:partograph}",
+            ]),
+            ("**2nd stage** — full dilatation → **baby born**", [
+                "mechanism: engage → descend → flex → rotate inside → extend (crowning) → restitute → rotate outside → shoulders → {mech}",
+            ]),
+            ("**3rd stage** — baby born → **placenta out**", [
+                "separation signs: cord lengthens · gush of blood · uterus rises, hard and round",
+            ]),
+            "**4th stage** — the first 1–2 h after: watch the uterus, bleeding, BP, pulse",
+        ],
+        wrong=[
+            "head and pelvis don't fit → {pelvis:CPD} → obstructed labour → {rupture:the uterus tears}",
+            "head facing up → {op:OP}: long, painful labour, back pain",
+            "waters break with a high head → {cord:cord prolapse} — emergency",
+            "baby short of oxygen → **fetal distress** on CTG → {img}",
+            "no progress or distress → {opdel:CS} · stuck in the 2nd stage → {opdel:forceps / vacuum}",
+            "placenta won't come → {retained:retained placenta} · pulling the cord on a soft uterus → {retained:inversion}",
+            "uterus won't contract → {pph:PPH}",
+        ],
+        check=[
+            "{first:partograph} / {lcg:Labour Care Guide} — cervix, descent, contractions, fetal heart, mother's BP + pulse",
+            "{third:AMTSL} — oxytocin 10 IU IM · controlled cord traction (CCT) · uterine massage",
+            "{epi:episiotomy} if the outlet is tight — cut at crowning, repair after",
+        ],
+    ),
+    dict(
+        key="RECOVER", emoji="🍼", name="RECOVER", weeks="0–6 wk after birth", label="puerperium",
+        short="involution · lochia · milk · PPH",
+        tagline="Everything pregnancy changed goes back.",
+        normal=[
+            "**uterus shrinks** (involution) — at the umbilicus after birth → ~1 cm a day → not felt in the abdomen by ~2 wk → normal size by 6 wk",
+            "**lochia** — red (rubra) → pink (serosa) → white (alba)",
+            "**milk** — colostrum day 1–3 → milk comes in day 3–4 · prolactin makes it, oxytocin lets it out (and squeezes the uterus → afterpains)",
+            "**blood + heart** go back to normal · clotting stays high for weeks",
+            "**baby blues** day 3–5 — common, passes",
+        ],
+        wrong=[
+            "uterus doesn't contract → {pph:PPH} — primary (< 24 h): 4 Ts = Tone · Trauma · Tissue · Thrombin · secondary (24 h – 6 or 12 wk, books differ): retained bits, infection",
+            "sticky blood + lying in bed (+ CS) → **DVT / PE** — the highest risk is now → {minor}",
+            "raw placental site, wounds → **puerperal sepsis** — fever? check uterus · urine · breast · wound · legs → {puerp}",
+            "the uterus squeezes blood back into the circulation → {anaemia:heart failure} in heart disease",
+            "{hdp:eclampsia} can still come after birth (mostly the first 48 h)",
+            "milk stasis → engorgement → **mastitis** → {bf}",
+        ],
+        check=[
+            "uterus hard? bleeding? BP · pulse · temperature",
+            "**first breastfeed within 1 h** · latch → {bf}",
+            "**6-wk postnatal visit** — BP · sugar after GDM · contraception · mood",
+        ],
+    ),
+]
+
+
+# ── The lectures. Listed in WALKING order (the ⬅️ ➡️ on each page follow this list). ─────────────
+# home = the station whose ☑️ list holds it.  lit = where it lights up on its 🗺️ strip.
+# Labour stages: "L2" = 2nd stage, "L12" = 1st + 2nd, "L1234" = all four.
+def T(id, note, title, home, date="", theory="", skill="", lit=None):
+    return dict(id=id, note=note, title=title, home=home, date=date, theory=theory, skill=skill, lit=lit or {})
+
+
+TOPICS = [
+    # 🌱 BUILD
+    T("dx", "OG - Diagnosis of pregnancy", "Diagnosis of pregnancy + body changes", "BUILD",
+      date="Mon 21 Sep", theory="p6–9, 15–17",
+      lit={"BUILD": "missed period → hCG + → TVS: sac wk 5, heart wk 6",
+           "GROW": "body changes: blood volume ↑ · BP dips · Hb dilutes",
+           "READY": "heart + blood volume peak · clotting ↑",
+           "RECOVER": "all the changes go back by 6 wk"}),
+    T("fetal", "OG - Fetal development", "Normal fetal development", "BUILD",
+      date="Tue 22 Sep",
+      lit={"BUILD": "organs form wk 5–10 → the most fragile time",
+           "GROW": "grows · first movements wk 16–20",
+           "READY": "lungs mature ~34 wk · turns head-down"}),
+    T("anc", "OG - Antenatal care", "Antenatal care · history & exam", "BUILD",
+      date="bedside Fri 2 · Mon 5 · Fri 9 Oct", theory="p18–27", skill="OSCE station 1 (history or exam)",
+      lit={"BUILD": "booking visit before 12 wk · dating scan",
+           "GROW": "anomaly scan · OGTT · BP + urine every visit",
+           "READY": "fundal height · movements · Hb · presentation at 36",
+           "TERM": "engagement · plan the birth · IOL at 41"}),
+
+    # 🤰 GROW
+    T("minor", "OG - Minor ailments UTI VTE", "Minor ailments · UTI · abdominal pain · VTE", "GROW",
+      date="Mon 12 Oct", theory="p28, 108, 248",
+      lit={"BUILD": "nausea · frequency · screen urine for hidden bacteria",
+           "GROW": "heartburn, constipation (progesterone) · ureters widen → pyelonephritis",
+           "READY": "backache · swollen legs · varicose veins · clotting ↑ → DVT",
+           "RECOVER": "VTE risk is highest after birth (more after CS)"}),
+    T("img", "OG - Imaging and fetal wellbeing", "Imaging + fetal wellbeing (CTG)", "GROW",
+      date="Wed 23 Sep", theory="p31, 151–159", skill="#6 Fetal distress p23",
+      lit={"BUILD": "TVS: sac 5 · heart 6 · dating scan (CRL) 11–14 wk",
+           "GROW": "anomaly scan 18–22 wk · where the placenta lies",
+           "READY": "growth scan · kick count · CTG · BPP · Doppler",
+           "L12": "CTG in labour → fetal distress"}),
+    T("hdp", "OG - Hypertension in pregnancy", "Hypertensive disorders (HDP)", "GROW",
+      theory="p74",
+      lit={"BUILD": "high BP before 20 wk = chronic HTN (or mole)",
+           "GROW": "wk 20 = the line → after it: gestational HTN / pre-eclampsia",
+           "READY": "pre-eclampsia peaks → eclampsia, abruption, small baby",
+           "TERM": "the cure = delivering the placenta",
+           "L12": "control BP · MgSO4 for fits",
+           "RECOVER": "fits can still come after birth (mostly the first 48 h)"}),
+    T("dm", "OG - Diabetes in pregnancy", "Diabetes in pregnancy", "GROW",
+      date="Wed 14 Oct", theory="p102",
+      lit={"BUILD": "known DM: high sugar while organs form → anomalies",
+           "GROW": "placenta hormones → insulin resistance → GDM · OGTT 24–28 wk",
+           "READY": "big baby · too much fluid · sudden IUFD",
+           "L2": "big baby → shoulder dystocia",
+           "RECOVER": "baby's sugar drops · GDM goes → recheck sugar ~6 wk"}),
+
+    # 🧳 GET READY
+    T("anaemia", "OG - Anaemia and heart disease", "Anaemia · heart disease", "READY",
+      date="Fri 16 Oct", theory="p88, 95",
+      lit={"BUILD": "Hb at booking",
+           "GROW": "plasma ↑ more than red cells → Hb dilutes · iron needed",
+           "READY": "Hb again ~28 wk · heart load peaks ~30–34 wk → failure",
+           "L2": "pushing strains the heart → shorten it (forceps / vacuum)",
+           "L34": "an anaemic mother can't afford a PPH",
+           "RECOVER": "blood squeezed back from the uterus → pulmonary oedema"}),
+    T("twins", "OG - Twins", "Twin pregnancy", "READY",
+      theory="p50",
+      lit={"BUILD": "more hCG → worse vomiting · scan chorionicity early",
+           "GROW": "large for dates · more anaemia, GDM, pre-eclampsia",
+           "READY": "overstretched uterus → preterm labour",
+           "L2": "the 2nd twin may lie wrong",
+           "RECOVER": "overstretched uterus → PPH"}),
+    T("aph", "OG - APH", "Antepartum haemorrhage (APH)", "READY",
+      date="Thu 15 Oct", theory="p35–45",
+      lit={"GROW": "anomaly scan finds a low placenta → scan again later",
+           "READY": "lower segment stretches → praevia (painless) · abruption (painful)",
+           "L12": "major praevia → CS · abruption → watch for DIC",
+           "RECOVER": "praevia: the lower segment contracts poorly → PPH"}),
+    T("preterm", "OG - Preterm and PROM", "Preterm labour · PROM", "READY",
+      theory="p66",
+      lit={"GROW": "viability line: 24 wk (UK) / 28 wk (older books)",
+           "READY": "labour or waters before 37 wk · steroids 24–34 wk",
+           "TERM": "waters break at term → induce if labour doesn't start"}),
+    T("iufd", "OG - IUFD", "Intrauterine fetal death (IUFD)", "READY",
+      theory="p46",
+      lit={"READY": "baby stops moving → no heartbeat on scan · kept > 4 wk → DIC",
+           "TERM": "past 42 wk the placenta fails → risk ↑",
+           "L1": "induce labour — usually a vaginal birth"}),
+    T("breech", "OG - Breech face brow", "Breech · face · brow · ECV", "READY",
+      date="Wed 7 Oct", theory="p185–195", skill="#7 ECV p27 · #8 Breech p32",
+      lit={"GROW": "breech is normal early — the baby still turns",
+           "READY": "the head should turn down by ~36 wk",
+           "TERM": "still breech at 36–37 wk → ECV · or plan the birth",
+           "L2": "breech birth · face: the chin must be in front · brow → CS"}),
+
+    # ⏰ TERM
+    T("iol", "OG - Prolonged pregnancy and IOL", "Prolonged pregnancy · induction of labour (IOL)", "TERM",
+      date="Tue 13 Oct", theory="p62, 253", skill="#14 ARM p56 · #15 IOL p58",
+      lit={"BUILD": "exact dates (LMP + early scan) — or you can't call it prolonged",
+           "TERM": "40 = EDD · 41 → offer IOL · 42 = post-term",
+           "L1": "Bishop score → prostaglandin · ARM · oxytocin"}),
+
+    # 🏥 LABOUR
+    T("pelvis", "OG - Pelvis and fetal skull", "Pelvis · fetal skull · CPD", "LABOUR",
+      date="Tue 22 Sep", theory="p174–177",
+      lit={"TERM": "head engages (primi ~36–38 wk) · high head → think CPD",
+           "L12": "the head must fit the pelvis → no fit = CPD → obstructed labour"}),
+    T("mech", "OG - Mechanism of labour", "Physiology · stages · mechanism of labour", "LABOUR",
+      date="Thu 24 Sep", theory="p122–146", skill="#1 Mechanism p5",
+      lit={"TERM": "cervix ripens · oxytocin receptors ↑ → labour starts",
+           "L1234": "4 stages · the head: descend → flex → rotate → extend → restitute"}),
+    T("first", "OG - First stage and partograph", "1st stage · partograph", "LABOUR",
+      date="Mon 28 Sep", theory="p160–164", skill="#4 p13",
+      lit={"L1": "true labour → 10 cm · plot it on the partograph"}),
+    T("lcg", "OG - Labour care guide", "Labour Care Guide", "LABOUR",
+      date="Wed 30 Sep", theory="p160–164", skill="#5 p20",
+      lit={"L12": "WHO Labour Care Guide: the active phase starts at 5 cm"}),
+    T("op", "OG - OP and transverse lie", "Occipito-posterior (OP) · transverse lie", "LABOUR",
+      date="Thu 8 Oct", theory="p196–206", skill="#2 OP p7",
+      lit={"TERM": "transverse lie at term → ECV or CS",
+           "L1": "OP → long, painful labour · back pain",
+           "L2": "OP → turns to the front, or is born face-to-pubis"}),
+    T("cord", "OG - Cord prolapse", "Cord prolapse", "LABOUR",
+      date="Thu 8 Oct", theory="p207", skill="#9 p37",
+      lit={"TERM": "high head / wrong lie = the risk",
+           "L1": "waters break → the cord slips past the head → deliver fast"}),
+    T("rupture", "OG - Rupture uterus", "Rupture of the uterus", "LABOUR",
+      theory="p228",
+      lit={"READY": "an old CS scar can give way",
+           "L12": "obstructed labour · too much oxytocin · scar → the uterus tears"}),
+    T("second", "OG - Second stage", "2nd stage", "LABOUR",
+      date="Thu 1 Oct", theory="p122–146", skill="#3 p11",
+      lit={"L2": "full dilatation → baby born: push, head, shoulders"}),
+    T("sd", "OG - Shoulder dystocia", "Shoulder dystocia", "LABOUR",
+      date="practical Mon 12 Oct",
+      lit={"GROW": "GDM / big baby = the main risk",
+           "L2": "head out, shoulders stuck behind the pubis (turtle sign) → HELPERR, never pull hard",
+           "RECOVER": "baby: Erb's palsy, broken clavicle · mother: PPH, tears"}),
+    T("epi", "OG - Episiotomy", "Episiotomy + repair", "LABOUR",
+      date="practical Mon 5 Oct", theory="p258", skill="#16 p62",
+      lit={"L2": "cut at crowning to widen the outlet",
+           "L34": "repair it after the placenta is out",
+           "RECOVER": "wound pain · infection · heals"}),
+    T("opdel", "OG - Operative delivery", "Caesarean section (CS) · forceps · vacuum", "LABOUR",
+      theory="p278 CS · p266 forceps · p272 vacuum",
+      lit={"L1": "CS: no progress · fetal distress",
+           "L2": "forceps / vacuum: stuck in the 2nd stage",
+           "RECOVER": "after CS: infection · VTE · a scar for next time"}),
+    T("third", "OG - Third stage", "3rd stage · AMTSL · CCT", "LABOUR",
+      date="Tue 6 Oct", theory="p212", skill="#10 p40",
+      lit={"L3": "baby out → placenta out · oxytocin + CCT + massage",
+           "L4": "the uterus must stay hard → no PPH"}),
+    T("retained", "OG - Retained placenta and inversion", "Retained placenta · uterine inversion", "LABOUR",
+      theory="p220, 222",
+      lit={"L3": "placenta not out in 30 min · pulling the cord on a soft uterus → inversion",
+           "RECOVER": "→ PPH · shock"}),
+
+    # 🍼 RECOVER
+    T("pph", "OG - PPH", "Postpartum haemorrhage (PPH)", "RECOVER",
+      theory="p212", skill="#11 p43",
+      lit={"READY": "set up early: anaemia · twins · praevia · big baby",
+           "L34": "primary PPH (< 24 h): Tone · Trauma · Tissue · Thrombin",
+           "RECOVER": "secondary PPH (after 24 h): retained bits · infection"}),
+    T("puerp", "OG - Puerperium", "Puerperium", "RECOVER",
+      theory="p233",
+      lit={"RECOVER": "uterus shrinks · lochia · fever check · VTE · mood"}),
+    T("fp", "OG - Family planning and instruments", "Family planning + instruments (FPII)", "RECOVER",
+      lit={"RECOVER": "contraception after birth: IUCD within 48 h or after 6 wk · the instruments tray (OSCE)"}),
+    T("bf", "OG - Breast feeding", "Breast feeding", "RECOVER",
+      date="Thu 15 Oct", theory="p286", skill="#20 p80",
+      lit={"L4": "skin-to-skin · first feed within 1 h",
+           "RECOVER": "colostrum day 1–3 · milk day 3–4 · prolactin makes, oxytocin lets down"}),
+]
+
+
+# ── The study plan (obsidia/Year 4/OG/00 - OG Mock Plan.md) — WHEN he studies each lecture now. ──
+# plan = the plan day's date as its heading writes it ("Tue 20 Oct"); the builder links to that day.
+# tier = 1 🚨 must-do (the triage's Tier 1 / one of the 8 OSCE skills) · 2 ⚡ high-yield · 3 🌫 skim only
+# tuition = the video that POLISHES it, and the day it unlocks — videos only after every topic in them is studied
+#           (Sky, 20 Oct: the book is the real study; the tuition videos missed the in-person classes).
+PLAN = {
+    "dx":       dict(plan="Sat 31 Oct", tier=3, tuition="O1 — whole video after the mock (after APH + ANC)"),
+    "fetal":    dict(plan="", tier=3, tuition=""),
+    "anc":      dict(plan="Tue 27 Oct", tier=1, tuition="O1 — whole video after the mock (after APH + ANC)"),
+    "minor":    dict(plan="Sat 31 Oct", tier=3, tuition=""),
+    "img":      dict(plan="Sat 31 Oct", tier=2, tuition=""),
+    "hdp":      dict(plan="Tue 27 Oct", tier=1, tuition="O3 — whole video after the mock"),
+    "dm":       dict(plan="Sat 31 Oct", tier=2, tuition="O4 — whole video after the mock"),
+    "anaemia":  dict(plan="Sat 31 Oct", tier=2, tuition="O3 — after the mock · O4 — after the mock"),
+    "twins":    dict(plan="Sat 31 Oct", tier=2, tuition="O2 — whole video after the mock (your main source for twins)"),
+    "aph":      dict(plan="Tue 27 Oct", tier=1, tuition="O1 — whole video after the mock"),
+    "preterm":  dict(plan="Sat 31 Oct", tier=2, tuition="O2 — whole video after the mock"),
+    "iufd":     dict(plan="Sat 31 Oct", tier=2, tuition="O8 — whole video after the mock"),
+    "breech":   dict(plan="Thu 29 Oct", tier=1, tuition="clip After-coming head (right after the skill) · O6 — whole video after the mock"),
+    "iol":      dict(plan="Sat 31 Oct", tier=2, tuition="clip ARM (right after the skill) · O2 + O5 — after the mock"),
+    "pelvis":   dict(plan="Sat 31 Oct", tier=3, tuition="O6 — whole video after the mock"),
+    "mech":     dict(plan="Wed 28 Oct", tier=1, tuition="clips Mechanism of labour 1 + 2 — right after Skill #1"),
+    "first":    dict(plan="Wed 28 Oct", tier=1, tuition=""),
+    "lcg":      dict(plan="Wed 28 Oct", tier=1, tuition=""),
+    "op":       dict(plan="Sat 31 Oct", tier=2, tuition="clip OP (right after the skill) · O7 — whole video after the mock"),
+    "cord":     dict(plan="Sat 31 Oct", tier=2, tuition="O7 — whole video after the mock"),
+    "rupture":  dict(plan="Sat 31 Oct", tier=2, tuition="O5 — whole video after the mock"),
+    "second":   dict(plan="Sat 31 Oct", tier=1, tuition=""),
+    "sd":       dict(plan="Sat 31 Oct", tier=2, tuition=""),
+    "epi":      dict(plan="Tue 27 Oct", tier=1, tuition="clip Episiotomy (right after the skill) · O5 — after the mock"),
+    "opdel":    dict(plan="Sat 31 Oct", tier=2, tuition="clips Forceps 1, 2, Vacuum (right after the skills) · O5 — after the mock"),
+    "third":    dict(plan="Tue 27 Oct", tier=1, tuition="clip Active management of 3rd stage — right after the skill"),
+    "retained": dict(plan="Sat 31 Oct", tier=2, tuition="clip Retained placenta (right after the skill) · O5 — after the mock"),
+    "pph":      dict(plan="Tue 27 Oct", tier=1, tuition="O5 — whole video after the mock"),
+    "puerp":    dict(plan="Sat 31 Oct", tier=1, tuition="O8 — whole video after the mock"),
+    "fp":       dict(plan="Sat 31 Oct", tier=1, tuition=""),
+    "bf":       dict(plan="Sat 31 Oct", tier=2, tuition="O8 — whole video after the mock"),
+}
+for _t in TOPICS:
+    _t.update(PLAN.get(_t["id"], {}))
+
+
+# ── Top and bottom of the timeline page ─────────────────────────────────────────────────────────
+INTRO = [
+    "📚 **You study by [[00 - OG Mock Plan|the OG Mock Plan]] now, not the timetable.** Each lecture below shows its plan day · 🚨 must-do · ⚡ high-yield · 🌫 skim only.",
+    "",
+    "**Almost every OG question starts with a week.** Find the week and you are in the right drawer:",
+    "- bleeding at 10 wk = miscarriage / ectopic · at 30 wk = APH · after birth = PPH",
+    "- BP 150/100 at 12 wk = chronic HTN · at 32 wk = think pre-eclampsia",
+    "",
+    "```",
+    "wk 0 ──── 12 ──── 28 ──── 37 ── 42",
+    "    BUILD    GROW   READY   TERM",
+    "                                ↓",
+    "          LABOUR  1st→2nd→3rd→4th",
+    "                                ↓",
+    "         RECOVER  0 ─── 6 wk after",
+    "```",
+    "*➕ Built from standard obstetrics, not yet checked against your book. Where books differ, both are shown.* **Your book wins.**",
+    "",
+    "> [!question] 🧠 Put it in your head — 3 min, blank paper",
+    "> Draw the spine. Then say what happens at **wk 6 · 12 · 20 · 24–28 · 34 · 36 · 37 · 40 · 41 · 42**, and in each stage of labour. Check against this page. Every day this week, then once a week.",
+    "",
+    "> [!tip]- How this page works",
+    "> - Each station: 🟢 **Normal** → 🔴 **Goes wrong — and why HERE** → 🔵 **We check** → ☑️ **Lectures**.",
+    "> - Tap a lecture → its page opens. Tap the 🗺️ strip at its top: that lecture's places light up, the rest go grey.",
+    "> - Book pages live on each lecture page, not here: 📖 *Essential OG Notes* · 🩺 *Obstetrics Skill Station* (= your OSCE). Here, 🩺 only marks where a skill station lives.",
+    "> - ☑️ Tick a lecture when you can explain it to a friend — **its cards then reach your iPad's morning deck.**",
+    "> - 📚 = the plan day you study it · 🏫 = when school taught it (information only).",
+]
+
+OUTRO = [
+    "*🩺 Skill stations placed by page only: p48 · p52 (after PPH, Sat 24) · p66 · p70 · p74 (operative, Mon 26) — tell the coach their titles.*",
+    "*📚 Plan days come from [[00 - OG Mock Plan]]. 🏫 school dates from [[00 - OG Timetable]] are history now. 🌫 with no day = skim only, not in the plan.*",
+]

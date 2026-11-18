@@ -1,0 +1,30 @@
+# lectures.tsv — the ORDER lectures are posted in, and what they are called.
+# Columns:  DECK <tab> images-dir <tab> slides-override <tab> display title
+# - DECK          resolves to output/<DECK>-STUDY.html or output/<DECK>.html
+# - images-dir    folder under images/ used to count slides; "-" if there is none
+# - slides        a number, or "-" to count the images-dir
+# Add a line when a deck is finished. push_lectures.py WARNS about any built page
+# that is missing from this file, so a new deck can never be silently left out.
+RADIOLOGY-BASICS	-	45	1. Diagnostic Radiology
+CT	CT	-	2. Computed Tomography
+GI	GI	-	3. GI Radiology
+HEPATOBILIARY	HEPATOBILIARY	-	4. Hepatobiliary Radiology
+RESPI	RESPI	-	5. Respiratory Radiology
+UTI	UTI	-	6. Infections & Inflammatory Conditions (Oxford Urology Ch.6)
+CARDANAT	CARDANAT	-	7. Cardiac Anatomy
+CVSEXAM	CVSEXAM	-	8. History, Examination & Assessment of the CVS (slides 1-40)
+VALVE	VALVE	-	9. Valve Surgery
+VASCANAT	VASCANAT	-	10. Vascular Anatomy
+EMINTRO	EMINTRO	-	11. Emergency Medicine — Introduction
+TRIAGE	TRIAGE	-	12. Hospital Triage
+SERIOUSILL	SERIOUSILL	-	13. Approach to Seriously Ill Patient
+BLS	BLS	-	14. Basic Life Support
+IMG01	-	-	01. Radiology — Respiratory (Chest X-ray)
+IMG02	-	-	02. Radiology — Respiratory Part 2
+IMG03	-	-	03. Radiology — Cardiovascular
+IMG04	-	-	04. Radiology — GI
+IMG05	-	-	05. Radiology — Hepatobiliary
+IMG06	-	-	06. Radiology — MSK
+IMG07	-	-	07. Radiology — MSK Part 2
+IMG08	-	-	08. Radiology — GU, Women, Breast
+IMG09	-	-	09. Radiology — Neuro Imaging
