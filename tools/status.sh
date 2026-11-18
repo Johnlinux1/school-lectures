@@ -87,4 +87,4 @@ if [ -f .telegram_env ]; then
 fi
 [ "$ISSUES" = "0" ] && echo "   nothing drifted."
 echo
-echo "▶️  NEXT: read CLAUDE.md → PIPELINE.md → TASTE.md → _LOG.md"
+echo "▶️  NEXT: read LECTURES.md → PIPELINE.md → TASTE.md → _LOG.md"

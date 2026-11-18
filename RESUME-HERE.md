@@ -1,4 +1,4 @@
-# ▶️ RESUME HERE — read this first, then `CLAUDE.md`
+# ▶️ RESUME HERE — read this first, then `LECTURES.md`
 
 > 🤰 **Sat 17 Oct 2026 — Sky is currently in OBSTETRICS & FORENSIC MEDICINE.**
 > - **Batch:** Year 4 (5/2026), Stream 1, RN 9.
@@ -176,7 +176,7 @@ and the **airway management** deck.
 
 ---
 
-## 🔴 The trap, from `CLAUDE.md`
+## 🔴 The trap, from `LECTURES.md`
 
 He said *"i don't know anyting yet yet exam is tmr."* **That is a cue to get material in front of
 him, not to build tooling.** The tooling is done. Take the next deck, read it, write it, push it.

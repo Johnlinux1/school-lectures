@@ -2,7 +2,7 @@
 
 Turns Sky's medical school lecture decks into Myanmar study pages, vault notes and Anki cards.
 
-## 👉 Read [CLAUDE.md](CLAUDE.md) — that is the real entry point.
+## 👉 Read [LECTURES.md](LECTURES.md) — that is the real entry point (CLAUDE.md is a tiny pointer).
 
 Everything lives there: who this is for, how to talk to him, the 8-step pipeline, the map of
 this folder, and the rules he has already corrected. **This file is only a signpost — do not
