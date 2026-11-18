@@ -14,6 +14,7 @@ Each line: what's true · where it came from. Update it when he teaches you some
 - 11 Nov: SAQ topics done → **OG MCQ (SBA) paper**, 6 hours left → `prompts/OG-SBA-block.md`
   (one reply per block, plan in `LOG.md`).
 
+- 18 Nov: **Child exam ~1.5 months away → NOT cram.** He can read more; teach SAQ and SBA equally, fuller WHY. Child Step-1 prompts built on his OG-SAQ-topic lines.
 - 18 Nov: **Child (Paediatrics)** starts — theory book + Pediatric OSCE guide (`CHILD-BOOKS.md`),
   templates `prompts/CHILD-theory-batch.md` and `prompts/CHILD-OSCE-history.md`.
 
@@ -74,4 +75,4 @@ Each line: what's true · where it came from. Update it when he teaches you some
 - 🔴 **Copy-paste only. Never make him edit or fill blanks.** *(2 Nov)*
 - One whole block. Never "add this line here".
 - Page numbers only in the book checklist after the story — never inside the explanation.
-- Mnemonics only if famous or genuinely good — Gemini forced "CARS" for PMTCT. *(2 Nov)*
+- Mnemonics: give the FAMOUS ones (he asked, 18 Nov) inside the story; never invent — Gemini forced "CARS" for PMTCT. *(2 Nov)*

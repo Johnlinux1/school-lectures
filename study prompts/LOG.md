@@ -186,3 +186,19 @@
   8 viva Qs below the line, "mother" role-play + marking). Exam format not told yet → theory teaches for
   SAQ + SBA together.
 - ❓ Next: is the mother really spoken to in Myanmar in his OSCE? Which exam paper first? Which chapter?
+- 18 Nov — Child · Immunization: "understand in flow first, answer SAQ + SBA, I'll re-read the textbook after."
+  → new `prompts/CHILD-topic-then-book.md` v1: photos until GO → one story from the immune system up
+  (schedule as one road, live vs killed, contraindications, AEFI, catch-up, clinic journey) → book
+  checklist → STOP for "MISSED:" → 10 SBAs + 3 SAQs below the line + chains. Book's own schedule only.
+  ❓ Next: does the story read in flow? Pages of immunization in the book (Community Pediatrics p.111–121?) unknown.
+- 18 Nov — Child · Viral infections next → `prompts/CHILD-viral-then-book.md` v1 (copy of the Immunization
+  prompt: shared base story → disease by disease linked by questions, rash/dengue look-alikes, 15 SBAs + 3 SAQs).
+- 18 Nov — He asked: "did you make sure it flows natively, not a bunch of facts… famous mnemonics tell me."
+  Honest: rules were there, but the viral coverage list could push Gemini into fact dumps (his 11 Nov complaint).
+  → both CHILD-*-then-book.md v2: 🔴 FLOW, NOT FACTS (each disease grows from what the virus attacks, BAD/GOOD
+  shape example, bridge sentence between diseases, "movable sentence = loose fact" self-check) + 🔴 FAMOUS
+  MNEMONICS given inside the story, never invented. CHECK line extended.
+- 18 Nov — He showed his OG-SAQ-topic lines ("you have this too right?" — yes) + "teach both SBA and SAQ… exam in
+  1.5 months, I can read more." He said don't give the prompt yet. → both CHILD-*-then-book.md v3: not cram
+  (fuller WHY), SAQ = SBA weight, his SAQ lines added (traps/tips inside the story, real-life order, closing tie,
+  headings), new part 6 ✍️ SAQ MAP, 5 SAQs. Block not handed yet.
