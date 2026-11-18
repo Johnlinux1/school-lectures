@@ -175,3 +175,7 @@
   the book checklist. Rescue prompt → v2.
 - ❓ Next: does v6 finally read in flow? Does Gemini still add its IMG_xxxx source chips
   (its own feature — may not be switchable off)?
+
+## 18 Nov 2026 — Child (Paediatrics) starts
+- 10:06 He sent the contents pages of his two Child books (theory "Child SIO new" + "Pediatric
+  OSCE" guide). Saved to `CHILD-BOOKS.md`. Asked which exam / where to start. No prompt yet.
