@@ -38,4 +38,4 @@ kind of study (OG book chapter, lecture deck, OSCE skill station, Forensic, …)
 - Done prompts can go to Telegram topic `school` (`tg-push -t school <file>`) if he asks.
 - 🔴 **GitHub:** this folder lives inside `school lectures/` — PRIVATE repo `Johnlinux1/school-lectures`
   (his OK, 18 Nov). Never make it public. Photos/PDFs/built pages are git-ignored: on phone/cloud
-  you have the text only — say so, don't guess. Mac: run `../sync.sh` first (merges cloud `claude/*` branches).
+  you have the text only — say so, don't guess. Sync is automatic — see `../CLAUDE.md`.
