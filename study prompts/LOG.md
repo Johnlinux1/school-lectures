@@ -202,3 +202,11 @@
   1.5 months, I can read more." He said don't give the prompt yet. → both CHILD-*-then-book.md v3: not cram
   (fuller WHY), SAQ = SBA weight, his SAQ lines added (traps/tips inside the story, real-life order, closing tie,
   headings), new part 6 ✍️ SAQ MAP, 5 SAQs. Block not handed yet.
+
+## 19 Nov 2026
+- He asked: do the Child prompts include Anki? No (I dropped the OG "15 Anki cards" line — my miss). He: "add anki
+  for future prompts… for the 2 above give me only the anki prompt… good cards." → new master `prompts/ANKI-cards.md`
+  v1 (one block for any topic chat: 1 fact/card, context in front, ≥¼ WHY cards, vignette/look-alike/trap, long lists
+  as one cloze per item, Myanmar 💭 hook, Anki import headers: pipe, deck Child::<topic>, tags). Both CHILD-*-then-book
+  → v4 with STEP 3 ANKI. Rule in CLAUDE.md + ME.md.
+  ❓ Next: does the pipe .txt import cleanly in his Anki (phone or Mac)?

@@ -42,6 +42,7 @@ Each line: what's true · where it came from. Update it when he teaches you some
 - 🔴 **Cram mode (Nov, exams close):** one read must teach AND memorize — build the chains
   inside the explanation, not as homework after.
 
+- 🔴 **Anki in every prompt (19 Nov):** *"add anki prompt for future prompts… i want good cards"* → STEP 3 ANKI from `prompts/ANKI-cards.md`: one fact a card, why/vignette/look-alike/trap cards, importable text.
 - **Self-tests by covering the answer** — every question comes WITH its answer below a
   "⬇️ ANSWER BELOW" line. Never "answer first and I'll mark it". *(8 Nov)*
 

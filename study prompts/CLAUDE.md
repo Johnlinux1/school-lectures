@@ -19,6 +19,7 @@ kind of study (OG book chapter, lecture deck, OSCE skill station, Forensic, …)
    something new about him. Then give him the fixed block — whole, never a diff.
 
 ## Rules
+- 🔴 **Every topic prompt ends with STEP 3 — ANKI** (his rule, 19 Nov): paste the block of `prompts/ANKI-cards.md` (master) as the last step, triggered by typing ANKI. Fix cards in the master, then re-copy.
 - 🔴 **Log after EVERY message he sends** (11 Nov, his rule): one dated line in `LOG.md` —
   what he said, what you gave. Not batched at the end.
 - 🔴 **Checkpoint before handing a prompt:** SBA blocks are BUILT (`prompts/build-sba.py` from
