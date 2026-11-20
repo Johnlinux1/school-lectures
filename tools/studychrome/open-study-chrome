@@ -1,0 +1,18 @@
+#!/bin/zsh
+# Opens the Study Chrome: a separate Chrome with its own profile, controllable by
+# Claude through Chrome's local debug port (127.0.0.1:9333 only, not the network).
+# The profile (with his Google login) lives OUTSIDE the repo, never synced.
+PROFILE="$HOME/Library/Application Support/StudyChrome/profile"
+PORT=9333
+if curl -s --max-time 1 "http://127.0.0.1:$PORT/json/version" >/dev/null; then
+  echo "Study Chrome already open (port $PORT)"; exit 0
+fi
+mkdir -p "$PROFILE"
+open -na "Google Chrome" --args --user-data-dir="$PROFILE" \
+  --remote-debugging-port=$PORT --remote-debugging-address=127.0.0.1 \
+  --no-first-run --no-default-browser-check "https://gemini.google.com/app"
+for i in {1..20}; do
+  curl -s --max-time 1 "http://127.0.0.1:$PORT/json/version" >/dev/null && { echo "Study Chrome open (port $PORT)"; exit 0; }
+  sleep 0.5
+done
+echo "Study Chrome did not open its port" >&2; exit 1
