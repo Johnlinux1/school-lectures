@@ -1,7 +1,7 @@
 #separator:Pipe
 #html:true
 #notetype:Basic
-#deck:Child::Coma_CP_Hydrocephalus_Growth
+#deck:Child::Coma
 #tags column:3
 Coma: Why must either the ARAS or BOTH cerebral hemispheres fail for coma to occur?|ARAS switches on both hemispheres; one intact hemisphere keeps consciousness.<br>💭 မီးခလုတ် (ARAS) ပျက်တာ ဒါမှမဟုတ် ဦးနှောက်နှစ်ခြမ်းလုံး ပိတ်သွားမှ သတိလစ်တယ်|coma why HY outside
 Coma: Why does hypoglycaemia cause coma within minutes?|The brain has no glucose store, rapidly starving both hemispheres.<br>💭 ဦးနှောက်က သကြားသိုမထားနိုင်လို့ သကြားကျတာနဲ့ မိနစ်ပိုင်းအတွင်း ငြိမ်ကျသွားတယ်|coma why HY

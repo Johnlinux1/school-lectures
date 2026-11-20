@@ -1,7 +1,7 @@
 #separator:Pipe
 #html:true
 #notetype:Cloze
-#deck:Child::Coma_CP_Hydrocephalus_Growth
+#deck:Child::Coma
 #tags column:3
 The 7 main causes of coma in children: 1. {{c1::Infection}}, 2. {{c2::Vascular}}, 3. {{c3::Metabolic}}, 4. {{c4::Toxic}}, 5. {{c5::Head injury}}, 6. {{c6::Increased ICP}}, 7. {{c7::Epilepsy (post-ictal stage)}}.|🧠 Infection → Vascular → Metabolic → Toxic → Trauma → ICP → Post-ictal<br>💭 ဦးနှောက်ကို ထိခိုက်တဲ့ လမ်းကြောင်း ၇ ခုအတိုင်း စီမှတ်ရင် SAQ မှာ တစ်ခုမှမကျန်ဘူး|coma HY
 The 4 infectious causes of coma in children: {{c1::Meningitis}}, {{c2::Encephalitis}}, {{c3::Cerebral malaria}}, and {{c4::Brain abscess}}.|🧠 Meninges → Brain parenchyma → Blood vessels → Pus pocket<br>💭 အမြှေးပါး၊ ဦးနှောက်အသား၊ သွေးကြော၊ ပြည်အိတ် ဆိုပြီး နေရာအလိုက် ၄ မျိုးမှတ်ရတယ်|coma HY

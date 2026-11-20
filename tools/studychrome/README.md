@@ -21,12 +21,16 @@ Replaces the Claude-in-Chrome flow in `../../BROWSER-PLAYBOOK.md` (its lessons a
 1. He says the subject + AirDrops photos (→ `~/Downloads`, newest by date added).
 2. Claude picks the template in `study prompts/prompts/` (rules in `study prompts/CLAUDE.md`), writes the full prompt to a file, `gemini send`.
 3. He studies on screen in that window. Says "study done".
-4. Claude: `gemini ask ANKI <url>` → `gemini read` → save notes/cards under `school lectures/`, push to Telegram `school`.
-5. **Book index (Child book):** send the block from `study prompts/prompts/INDEX-pages.md` with `gemini ask`, `gemini read` it,
-   then `study prompts/book-index.py add child REPLY.txt --chat URL`. Builds `study prompts/index/CHILD-INDEX.md`
-   (every heading/table/figure + page). He asks "where is X" → `book-index.py find child X`.
+4. Claude runs **`tools/studychrome/finish <chat URL> <name>`** — everything after "study done", nothing for him:
+   ANKI (master `study prompts/prompts/ANKI-cards.md`, follows "continue") → `study prompts/anki.py save/push`
+   (files in `study prompts/anki/`, deck `Child::<Name>`, straight into Anki via AnkiConnect if Anki is open)
+   → INDEX (`prompts/INDEX-pages.md`) → `study prompts/book-index.py add child`. Raw replies kept in `anki/raw/`,
+   so a re-run never asks Gemini twice. "Where is X in the book?" → `book-index.py find child X`.
 
 ## Known
 - Gemini replies may end with a source chip line like `file.jpg + 1` — it's in the reply DOM, harmless.
 - The "Upload files" menu button reports hidden to Playwright; click its visible text label (done in code).
+- Study Chrome runs with `--disable-extensions`: Chrome Sync pulled his extensions in and they hung Playwright's connect.
+- Works hidden: no bring_to_front, `open -g`, and no-throttle flags so a covered window still streams. Playwright also forces light mode unless `emulate_media(color_scheme="no-override")` (done in page_of).
+- Gemini's sidebar search is flaky for scripts; find old chats by clicking their title in the sidebar.
 - Selectors break when Google changes the page → the script errors with what it couldn't find. Fix the selector, don't retry blind.

@@ -224,3 +224,12 @@
   printed page, one `p N | TYPE | text` line) sent as a follow-up in the same chat; `book-index.py` merges into
   `index/child.tsv` (key page+type+text, safe twice) → generated `index/CHILD-INDEX.md`, chapters from CHILD-BOOKS.md.
   Run on his coma chat: 69 entries, p.101–102 + 376–384. Study prompts themselves unchanged (index is a separate step).
+
+## 21 Nov 2026
+- He: "do anki and indexing at the end, that's for you, not me." → `../tools/studychrome/finish <url> <name>` = ANKI
+  master → `anki.py` (files in `anki/`, deck Child::<Name>, AnkiConnect push) → INDEX → book-index. Ran on all three
+  studied Child chats: coma 50+30 cards, viral (branch chat) 42+31, immunization 37+25 — counts match Gemini's CHECK.
+  Index now 168 entries, 31 pages. ❗ AnkiConnect NOT on the Mac (addons21 empty) → cards wait in `anki/` until he adds 2055492159.
+  → He installed AnkiConnect: 215 notes pushed (434 cards: Coma 173, Viral 145, Immunization 116); re-push adds 0.
+  ❗ Anki on the Mac is not signed in to AnkiWeb → sync waits for his sign-in.
+  Also: Study Chrome now hidden (no pop-up), dark mode kept, extensions off.

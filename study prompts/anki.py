@@ -50,7 +50,7 @@ def header(kind, deck):
 
 def cmd_save(name, reply):
     cards, deck = parse(pathlib.Path(reply).read_text())
-    deck = deck or "Child::" + name
+    deck = "Child::" + name.replace("_", " ").title()  # predictable, not Gemini's guess
     if not (cards["Basic"] or cards["Cloze"]):
         sys.exit("ERROR: no cards found in %s" % reply)
     OUT.mkdir(exist_ok=True)

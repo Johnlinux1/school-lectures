@@ -23,7 +23,106 @@ Built from the pages he studied. `?` = page number read uncertainly. Search: `./
 
 ## 5. Nutrition and Vitamins — p.122 · 0/23 pages indexed
 
-## 6. Infections — p.145 · 0/94 pages indexed
+## 6. Infections — p.145 · 20/94 pages indexed
+- p.181 **Immunization**
+  - p.181 Learning Outcomes
+  - p.181 Types of vaccine
+    - p.181 🔑 active immunity; passive immunity; ideal vaccine; live attenuated vaccine; inactivated (killed antigen); subunit (purified antigen); toxoid (inactivated toxins)
+  - p.182 1. Bacillus Calmette Guerin (BCG) vaccine
+  - p.182 2. Poliovirus vaccines
+    - p.182 2.1 Oral Poliovirus Vaccine(OPV)
+    - p.182 2.2 Inactivated (killed) poliovirus vaccine (IPV)
+    - p.182 🔑 Mycobacterium tuberculosis (bovis strain); 0.05 ml; 0.1 ml; intradermal; Salk; Sabin; Vaccine Vial Monitor (VVM); paralytic poliomyelitis
+  - p.183 3. Pentavalent vaccine ( Diphtheria, Tetanus, Pertussis, H influenza type B , Hepatitis B )
+    - p.183 3.1. Diphtheria toxoid vaccine
+    - p.183 3.2. Pertussis vaccine
+    - p.183 🔑 0.5 ml IM; aluminum hydroxide; >1 IU/ml; hypotonic hypo-responsive state; prolonged screaming; convulsions; cerebral palsy; febrile convulsions
+    - p.184 3.2.1 Acellular pertussis vaccine (aP)
+    - p.184 3.3. Tetanus toxoid
+    - p.184 3.4. Haemophilus influenzae vaccines
+    - p.184 3.5. Recombinant hepatitis B vaccine
+    - p.184 🔑 less reactogenic; neonatal tetanus; formaldehyde; 37°C; conjugated; herd immunity; asplenia; HBsAg
+  - p.185 4. Pneumococcal vaccine
+  - p.185 5. Rotavirus Vaccine
+    - p.185 🔑 10 µg; 20 µg; vertical transmission; PCV 13; PPSV 23; Rotateq (RV3); Rotarix (RV1); 15 weeks
+  - p.186 6. MR Vaccine
+    - p.186 🔑 intussusception; Meckel's diverticulum; SCID; freeze-dried; 2°-8°C; 0.5 ml SC or IM; 6 hours; 9 month
+  - p.188 Adverse Event Following Immunization ( AEFI )
+  - p.188 Contraindication
+  - p.188 Recommended Intervals between vaccines
+    - p.188 Absolute contraindications for all vaccines
+    - p.188 Adverse Reactions
+    - p.188 Contraindications to live vaccines
+    - p.188 🔑 HPV type 6, 11, 16, 18; anaphylaxis; Wiskott Aldrich syndrome; DiGeorge syndrome; HIV/AIDS; one month apart; vaccine product related reaction
+    - p.189 🖼 Myanmar Immunization Record Card cover (Ministry of Health and Sports, July 2019)
+    - p.189 🔑 vaccine quality defect-related reaction; immunization error related reaction; immunization anxiety-related reaction; vasovagal syncope; coincidental event
+    - p.190 📊 Myanmar routine immunization schedule chart by age (birth to 10 years, color-coded)
+    - p.190 🔑 BCG; Hep B; Rotavirus; OPV; IPV; PCV; Pentavalent; HPV
+    - p.191 📊 Myanmar routine immunization status record table (health worker copy)
+    - p.191 📊 Myanmar routine immunization status record table (parent copy)
+    - p.191 🔑 24 hours; birth; 2 months; 4 months; 6 months; 9 months; 1 year 6 months; 9-10 years
+- p.206 **6 Infections**
+- p.206 **Dengue**
+- p.206 **Viral infection**
+  - p.206 Epidemiology
+  - p.206 WHO case definitions of Dengue infection
+    - p.206 Dengue fever (DF)
+    - p.206 Dengue haemorrhagic fever (DHF)
+    - p.206 Expended dengue syndrome (EDS)
+    - p.206 Undifferentiated fever
+    - p.206 🔑 Flavi virus DENV serotype 1,2,3 and 4; Aedes aegypti; Aedes albopictis; age <15 years; incubation 5-8 days (range 3-14 days); positive tourniquet test; thrombocytopenia <100,000 cells/mm3; plasma leakage
+    - p.207 🖼 Course of Dengue Illness (chart of temperature, potential clinical issues, laboratory changes, and serology/virology across illness days)
+    - p.207 🔑 Febrile phase (days 1-3); Critical phase (days 3-6); Recovery phase (days 7-10); dehydration; shock and bleeding; organ impairment; reabsorption fluid overload; haematocrit, platelet, viraemia, IgM/IgG
+    - p.208 📊 WHO classification of DF, grading and severity of DHF
+    - p.208 🔑 Leucopenia (WBC <=5000 cells/mm3); thrombocytopenia <150,000 (DF) and <100,000 (DHF); Hct rise >=20%; Hess test + >90%; spontaneous bleeding (Grade II); narrow pulse pressure <=20 mmHg (Grade III); undetectable BP and pulse (Grade IV); EDS CNS manifestations
+  - p.209 Dengue recovery rash
+  - p.209 Tourniquet Test (Hess Test)
+    - p.209 🖼 Fig. 6.25 - Petechiae in Hess test
+    - p.209 🖼 Fig. 6.26 - Recovery rash in Dengue
+    - p.209 🔑 midway between SBP + DBP; maintain 5 minutes and wait 5 minutes; >10 petechiae per square inch; >=20 petechiae definitely positive; confluent petechial rash with circular normal skin; 1-2 days after shock or fall of temperature; good prognosis; retrospective diagnosis
+  - p.210 Investigations
+  - p.210 Warning Signs
+    - p.210 Clinical warning signs
+    - p.210 Complete blood count and haematocrit- recommended for
+    - p.210 Persistent vomiting
+    - p.210 Rapid diagnosis test of Dengue infection
+    - p.210 Significant abdominal pain
+    - p.210 Test to confirm the diagnosis
+    - p.210 🔑 PCR; NS1Ag (first 2 days, sensitivity 40-70%); ELISA IgM (1 week, remains 3 months); IgG (past infection); IgM/G from day 5 (100% 1 day after shock/defervescence); Duo Test day 4 onwards (>90%); ascities and liver congestion (fluid overload); >=3 times/day unable to tolerate oral fluid
+  - p.211 Stepwise approach to the management of dengue
+    - p.211 Fluid accumulation
+    - p.211 History : should include
+    - p.211 Laboratory warning signs
+    - p.211 Lethargy
+    - p.211 Mucosal bleeding
+    - p.211 Physical examination:
+    - p.211 Restlessness
+    - p.211 Step I. Overall assessment
+    - p.211 🔑 cerebral hypoperfusion; leucopenia 24 hours before rapid platelet drop; rapid decrease in platelet count + rising Hct; urine output in last 24 hours; cold and clammy extremities; narrow BP; acidotic breathing; hepatomegaly and ascities
+    - p.212 Group A Patients who may be treated at home
+    - p.212 Group B patients who require in-hospital management
+    - p.212 Step II. Diagnosis, assessment of disease phase and severity
+    - p.212 Step III. Management
+    - p.212 🔑 Group C emergency treatment; urine at least once every 6 hours; ORS and fruit juice; paracetamol interval not <6 hours; black stool or coffee ground vomiting; no urine >4-6 hours; infancy, obesity, diabetes mellitus, renal failure, chronic hemolytic disease; far from health facility
+    - p.213 Action plan for DHF patients with warning signs
+    - p.213 Action plan for DHF with co-existing conditions without warning signs
+    - p.213 Group C Patients who require emergency treatment for severe Dengue
+    - p.213 IV fluid
+    - p.213 Monitoring
+    - p.213 Obtain a reference Hct before IV fluid therapy
+    - p.213 🔑 isotonic solution (0.9% saline, Ringer's lactate, Hartmann's); 5-7 ml/kg/hr; no glucose fluid in haemodynamically unstable; vitals 1-4 hourly; urine output 4-6 hourly (0.5-1 ml/kg/hr); Hct 6-12 hourly; infant <6 months 1/2 strength saline; compensated vs hypotensive shock
+  - p.214 Indication for IV fluid
+  - p.214 Note
+    - p.214 Maximum limit of colloid
+    - p.214 🔲 Algorithm for fluid management dengue shock
+    - p.214 🔑 IV isotonic crystalloid 10 ml/kg/hr for 1-2 hours (DHF G III); taper 7, 5, 3, 1.5 ml/kg/hr; discontinue IV after 24-48 hrs; rise Hct -> IV colloid 10-20 ml/kg/hr for 1 hour; fall Hct -> whole blood 10 ml/kg/hr or packed red cells 5 ml/kg/hr; DHF G IV 20 ml/kg for 10-15 minutes; isotonic colloid max 50 ml/kg/day (Gelofusin, Voluven); hypertonic colloid max 30 ml/kg/day (dextran 40)
+  - p.215 Discharge criteria
+  - p.215 Prevention
+  - p.215 Treatment of haemorrhagic complication
+    - p.215 Clinical
+    - p.215 Laboratory
+    - p.215 Note
+    - p.215 🔑 prophylactic platelet transfusion not necessary; platelet <10,000 consider PRP; GI tract major bleeding; NSAID and IM injection risk; blood transfusion do not wait for Hct <40%; no fever for 48 hours; increasing platelet and stable Hct without IV; larvicide Abate
 
 ## 7. Respiratory System — p.239 · 0/19 pages indexed
 

@@ -40,7 +40,8 @@ def page_of(b, url=None):
         pg = b.contexts[0].new_page()
     if url and pg.url.split("?")[0] != url.split("?")[0]:
         pg.goto(url, wait_until="domcontentloaded")
-    pg.bring_to_front()
+    # no bring_to_front: it pops the window over his other apps. Clicks work in the background.
+    pg.emulate_media(color_scheme="no-override")  # Playwright forces light mode otherwise
     if re.search(r"/app/[0-9a-f]{8,}", pg.url):  # old chats load their messages late
         try:
             pg.locator("model-response").first.wait_for(timeout=30000)
