@@ -231,5 +231,6 @@
   studied Child chats: coma 50+30 cards, viral (branch chat) 42+31, immunization 37+25 — counts match Gemini's CHECK.
   Index now 168 entries, 31 pages. ❗ AnkiConnect NOT on the Mac (addons21 empty) → cards wait in `anki/` until he adds 2055492159.
   → He installed AnkiConnect: 215 notes pushed (434 cards: Coma 173, Viral 145, Immunization 116); re-push adds 0.
-  ❗ Anki on the Mac is not signed in to AnkiWeb → sync waits for his sign-in.
+  → He signed in to AnkiWeb: first sync DOWNLOADED his collection (Year3/Year4 decks), wiping the Mac-only Child
+    decks; re-pushed from anki/*.txt (215 notes) and synced. finish now syncs every time.
   Also: Study Chrome now hidden (no pop-up), dark mode kept, extensions off.
