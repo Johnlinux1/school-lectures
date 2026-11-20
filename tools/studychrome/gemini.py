@@ -41,6 +41,11 @@ def page_of(b, url=None):
     if url and pg.url.split("?")[0] != url.split("?")[0]:
         pg.goto(url, wait_until="domcontentloaded")
     pg.bring_to_front()
+    if re.search(r"/app/[0-9a-f]{8,}", pg.url):  # old chats load their messages late
+        try:
+            pg.locator("model-response").first.wait_for(timeout=30000)
+        except Exception:
+            pass
     return pg
 
 
@@ -213,7 +218,11 @@ def cmd_read(b, url, out):
     t = last_reply(pg)
     if not t.strip():  # playbook: empty read -> reload once
         pg.reload(wait_until="domcontentloaded")
-        time.sleep(5)
+        try:
+            pg.locator("model-response").first.wait_for(timeout=30000)
+        except Exception:
+            pass
+        time.sleep(2)
         t = last_reply(pg)
     if not t.strip():
         die("reply is empty even after a reload", 5)

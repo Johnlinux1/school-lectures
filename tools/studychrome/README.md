@@ -22,6 +22,9 @@ Replaces the Claude-in-Chrome flow in `../../BROWSER-PLAYBOOK.md` (its lessons a
 2. Claude picks the template in `study prompts/prompts/` (rules in `study prompts/CLAUDE.md`), writes the full prompt to a file, `gemini send`.
 3. He studies on screen in that window. Says "study done".
 4. Claude: `gemini ask ANKI <url>` → `gemini read` → save notes/cards under `school lectures/`, push to Telegram `school`.
+5. **Book index (Child book):** send the block from `study prompts/prompts/INDEX-pages.md` with `gemini ask`, `gemini read` it,
+   then `study prompts/book-index.py add child REPLY.txt --chat URL`. Builds `study prompts/index/CHILD-INDEX.md`
+   (every heading/table/figure + page). He asks "where is X" → `book-index.py find child X`.
 
 ## Known
 - Gemini replies may end with a source chip line like `file.jpg + 1` — it's in the reply DOM, harmless.

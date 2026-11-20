@@ -219,3 +219,8 @@
   → `prompts/CHILD-ARI-day1-then-book.md` v1 (base = small airway, low reserve → work of breathing grades the child;
   ARI/IMCI classification as one road) + `prompts/CHILD-bronchiolitis-BPN-day2-then-book.md` v1 (base = where it sits:
   bronchioles trap air vs alveoli fill; contrast kept all through). Both copies of CHILD-coma v1, ANKI step kept.
+- He: Child theory book contents give only 16 chapter titles, 400+ pages — "note down the subtitles and their pages
+  so when I search you can help." → new master `prompts/INDEX-pages.md` v1 (Gemini lists every heading/table/fig/box +
+  printed page, one `p N | TYPE | text` line) sent as a follow-up in the same chat; `book-index.py` merges into
+  `index/child.tsv` (key page+type+text, safe twice) → generated `index/CHILD-INDEX.md`, chapters from CHILD-BOOKS.md.
+  Run on his coma chat: 69 entries, p.101–102 + 376–384. Study prompts themselves unchanged (index is a separate step).
