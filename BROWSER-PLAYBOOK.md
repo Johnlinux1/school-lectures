@@ -1,5 +1,7 @@
 # BROWSER-PLAYBOOK.md — driving Gemini through Claude in Chrome
 
+> 🟢 **20 Nov 2026: superseded by `tools/studychrome/` (Playwright, no extension). Read its README first.**
+
 Written Aug 21 after running 13 batches by hand. **Read this before automating Gemini.**
 Everything here was learned by it going wrong, not by reading docs.
 

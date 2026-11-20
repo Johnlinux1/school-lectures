@@ -16,7 +16,7 @@ Lessons carried over from BROWSER-PLAYBOOK.md:
 """
 __version__ = "1.0"
 
-import sys, time, pathlib
+import re, sys, time, pathlib
 from playwright.sync_api import sync_playwright
 
 CDP = "http://127.0.0.1:9333"
@@ -102,15 +102,18 @@ def upload(pg, files):
     """Open the upload menu and feed the file chooser. Returns once Chrome accepted the files."""
     btn = pg.locator("button[aria-label='Upload & tools']").first
     btn.wait_for(state="visible", timeout=15000)
-    for attempt in range(3):
-        btn.click()
-        item = pg.locator("button[aria-label^='Upload files']")
-        try:
-            item.first.wait_for(state="visible", timeout=4000)
-        except Exception:
-            continue  # first click after load often does nothing
+    # the menuitem button reports hidden; its visible label is what you click
+    items = pg.get_by_text("Upload files", exact=True).filter(visible=True)
+    for attempt in range(4):
+        if items.count() == 0:      # click only when shut: a second click closes it
+            btn.click()
+            for _ in range(8):
+                if items.count(): break
+                time.sleep(0.4)
+        if items.count() == 0:
+            continue                # first click after load often does nothing
         with pg.expect_file_chooser(timeout=10000) as fc:
-            item.first.click()
+            items.first.click()
         fc.value.set_files(files)
         return
     die("upload menu never opened")
@@ -187,8 +190,8 @@ def cmd_send(b, prompt_file, images):
             break
         time.sleep(1)
     n = n_sent_images(pg)
-    for _ in range(30):  # chat id appears in the URL once Gemini accepts it
-        if "/app/" in pg.url:
+    for _ in range(60):  # chat id appears in the URL once Gemini accepts it
+        if re.search(r"/app/[0-9a-f]{8,}", pg.url):
             break
         time.sleep(1)
     print("chat:", pg.url)
