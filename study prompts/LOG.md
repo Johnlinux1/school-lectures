@@ -210,3 +210,12 @@
   as one cloze per item, Myanmar 💭 hook, Anki import headers: pipe, deck Child::<topic>, tags). Both CHILD-*-then-book
   → v4 with STEP 3 ANKI. Rule in CLAUDE.md + ME.md.
   ❓ Next: does the pipe .txt import cleanly in his Anki (phone or Mac)?
+
+## 20 Nov 2026
+- "studyprompt: i am studying coma today (child)" → new `prompts/CHILD-coma-then-book.md` v1 (copy of
+  CHILD-topic-then-book v4: base idea = ARAS + both hemispheres, structural vs metabolic, emergency steps as one road,
+  ER clinical journey, coma look-alikes, coma SBA/SAQ examples, ANKI step kept). Pages assumed CNS ch. 12 (p.369–384) — Gemini reads them off the photos.
+- "studying (Respiration – ARI, Fever with Cough) and (Fever with Cough, Bronchiolitis, BPN) day 1 and 2, prompt for each"
+  → `prompts/CHILD-ARI-day1-then-book.md` v1 (base = small airway, low reserve → work of breathing grades the child;
+  ARI/IMCI classification as one road) + `prompts/CHILD-bronchiolitis-BPN-day2-then-book.md` v1 (base = where it sits:
+  bronchioles trap air vs alveoli fill; contrast kept all through). Both copies of CHILD-coma v1, ANKI step kept.
