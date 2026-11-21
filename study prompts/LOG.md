@@ -234,3 +234,9 @@
   → He signed in to AnkiWeb: first sync DOWNLOADED his collection (Year3/Year4 decks), wiping the Mac-only Child
     decks; re-pushed from anki/*.txt (215 notes) and synced. finish now syncs every time.
   Also: Study Chrome now hidden (no pop-up), dark mode kept, extensions off.
+- He: "capture gemini's explanation and its response to obsidia so I can re-study anytime without internet… smart link between
+  studyprompt, school lecture and obsidia, combining costs more tokens." → `gemini chat` (1.1) saves the whole chat as Markdown,
+  `tools/studychrome/to-obsidia.py` writes obsidia `Year 4/Child/Gemini/<name>.md` + hub `00 - Child Gemini Notes.md`;
+  `finish` does it first. Back-filled coma, viral, immunization. Projects stay separate: one pointer line per CLAUDE.md,
+  map in `tools/studychrome/README.md`. Prompts unchanged.
+

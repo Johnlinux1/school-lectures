@@ -7,6 +7,11 @@
 PROFILE="$HOME/Library/Application Support/StudyChrome/profile"
 PORT=9333
 if curl -s --max-time 1 "http://127.0.0.1:$PORT/json/version" >/dev/null; then
+  # Open but every window closed = Playwright's connect hangs forever (21 Nov). Give it a tab again.
+  if ! curl -s --max-time 2 "http://127.0.0.1:$PORT/json/list" | grep -q '"type": "page"'; then
+    curl -s --max-time 5 -X PUT "http://127.0.0.1:$PORT/json/new?https://gemini.google.com/app" >/dev/null
+    sleep 3; echo "Study Chrome was open with no window — opened Gemini again (port $PORT)"; exit 0
+  fi
   echo "Study Chrome already open (port $PORT)"; exit 0
 fi
 mkdir -p "$PROFILE"

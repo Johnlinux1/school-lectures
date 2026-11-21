@@ -3,6 +3,7 @@
 #   1. ANKI   -> Gemini makes the cards (follows "continue" if it runs out of room)
 #   2. cards  -> study prompts/anki/<name>.*.txt -> Anki via AnkiConnect (if Anki is open)
 #   3. INDEX  -> study prompts/index/<book>.tsv  (book index, default child)
+#   0. NOTES  -> obsidia/Year 4/<Subject>/Gemini/<name>.md — the whole explanation, offline (to-obsidia.py)
 # Replies are kept in study prompts/anki/raw/ so nothing has to be asked twice.
 set -e
 URL=$1; NAME=$2; BOOK=${3:-child}
@@ -10,6 +11,11 @@ URL=$1; NAME=$2; BOOK=${3:-child}
 HERE=${0:A:h}; SP="$HERE/../../study prompts"; G="$HERE/gemini"
 RAW="$SP/anki/raw"; mkdir -p "$RAW"
 block() { awk '/^```$/{f=!f;next} f' "$SP/prompts/$1"; }
+
+# 0. NOTES first, so the explanation is saved even if a later step fails. Always re-read: he may
+#    have asked more since. If Gemini can't be read, the last saved copy is used.
+"$G" chat "$URL" "$RAW/$NAME.chat.json" || echo "CHAT NOT RE-READ — using the saved copy if there is one"
+[[ -s "$RAW/$NAME.chat.json" ]] && "$HERE/to-obsidia.py" "$NAME" "$RAW/$NAME.chat.json" "$BOOK"
 
 # 1. ANKI (skip if already collected)
 if [[ ! -s "$RAW/$NAME.anki.txt" ]]; then
@@ -32,3 +38,6 @@ if [[ ! -s "$RAW/$NAME.index.txt" ]]; then
   "$G" read "$URL" "$RAW/$NAME.index.txt"
 fi
 "$SP/book-index.py" add "$BOOK" "$RAW/$NAME.index.txt" --chat "$URL"
+
+# 4. note again: now it knows the card count and book pages (no Gemini call)
+"$HERE/to-obsidia.py" "$NAME" "$RAW/$NAME.chat.json" "$BOOK"

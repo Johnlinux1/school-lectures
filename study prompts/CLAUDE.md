@@ -20,7 +20,7 @@ kind of study (OG book chapter, lecture deck, OSCE skill station, Forensic, …)
 
 ## Auto mode (20 Nov 2026)
 He can just say the topic + AirDrop photos: Claude sends to Gemini itself with `../tools/studychrome/gemini` (Neon High), he studies, says "study done", Claude collects ANKI + notes. Read `../tools/studychrome/README.md`.
-**"Study done"** → `../tools/studychrome/finish <chat URL> <name>` (ANKI → Anki app, INDEX → book index). "Where is X in the book?" → `./book-index.py find child X` (index/CHILD-INDEX.md).
+**"Study done"** → `../tools/studychrome/finish <chat URL> <name>` (whole chat → obsidia `Year 4/Child/Gemini/<name>.md` for offline re-study, ANKI → Anki app, INDEX → book index). Don't open obsidia for this — the script writes there. "Where is X in the book?" → `./book-index.py find child X` (index/CHILD-INDEX.md).
 
 
 ## Rules

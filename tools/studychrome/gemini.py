@@ -7,6 +7,7 @@
   gemini wait [URL]                   block until the reply has finished
   gemini read [URL] OUT.txt           save the newest reply as plain text
   gemini ask "text" [URL]             follow-up in the same chat (e.g. ANKI), then wait
+  gemini chat URL OUT.json            save the WHOLE chat (every turn, replies as Markdown) for obsidia
 
 Talks to Chrome over 127.0.0.1:9333 (Chrome's own debug port) with Playwright.
 Lessons carried over from BROWSER-PLAYBOOK.md:
@@ -14,9 +15,9 @@ Lessons carried over from BROWSER-PLAYBOOK.md:
   - Return often does not send -> always click the Send button
   - one fresh chat per batch
 """
-__version__ = "1.0"
+__version__ = "1.1"
 
-import re, sys, time, pathlib
+import re, sys, time, json, pathlib
 from playwright.sync_api import sync_playwright
 
 CDP = "http://127.0.0.1:9333"
@@ -242,6 +243,107 @@ def cmd_ask(b, text, url=None):
     print("done:", pg.url, "chars:", n)
 
 
+# DOM -> Markdown for one Gemini reply. Drops citation chips, buttons, icons.
+MD_JS = r"""el => {
+  const SKIP = new Set(['BUTTON','GEM-ICON','MAT-ICON','GEM-ICON-BUTTON','SOURCE-FOOTNOTE','SOURCES-CAROUSEL-INLINE',
+                        'SOURCE-INLINE-CHIP','SUP','SCRIPT','STYLE','SVG','MAT-TOOLTIP']);
+  const cell = n => inl(n).replace(/\|/g,'\\|').replace(/\n+/g,'<br>').trim();
+  function inl(n){
+    if (n.nodeType===3) return n.textContent.replace(/\s+/g,' ');
+    if (n.nodeType!==1 || SKIP.has(n.tagName)) return '';
+    const t=n.tagName, k=[...n.childNodes].map(inl).join('');
+    if (t==='BR') return '\n';
+    // a space after the closing mark only when it ends in punctuation (else Obsidian won't close it)
+    const end = s => /[\p{P}\p{S}]$/u.test(s) ? ' ' : '';
+    if ((t==='B'||t==='STRONG') && k.trim()) return '**'+k.trim()+'**'+end(k.trim());
+    if ((t==='I'||t==='EM') && k.trim()) return '*'+k.trim()+'*'+end(k.trim());
+    if (t==='CODE') return '`'+k+'`';
+    if (t==='A') return k;
+    return k;
+  }
+  function blk(n, depth){
+    if (n.nodeType===3) return n.textContent.trim() ? n.textContent.replace(/\s+/g,' ') : '';
+    if (n.nodeType!==1 || SKIP.has(n.tagName)) return '';
+    const t=n.tagName;
+    const kids = () => [...n.childNodes].map(c=>blk(c,depth)).join('');
+    if (/^H[1-6]$/.test(t)) return '\n\n'+'#'.repeat(Math.min(6,+t[1]+1))+' '+inl(n).trim()+'\n\n';
+    if (t==='P') return '\n\n'+inl(n).trim()+'\n\n';
+    if (t==='HR') return '\n\n---\n\n';
+    if (t==='BLOCKQUOTE') return '\n\n'+kids().trim().split('\n').map(l=>'> '+l).join('\n')+'\n\n';
+    if (t==='PRE' || t==='CODE-BLOCK') {
+      const c = n.querySelector('code') || n.querySelector('pre') || n;
+      const lang = (n.querySelector('.code-block-decoration span, .code-block-decoration')||{}).innerText||'';
+      return '\n\n```'+(lang.trim().split(/\s/)[0]||'').toLowerCase()+'\n'+c.innerText.replace(/\n$/,'')+'\n```\n\n';
+    }
+    if (t==='UL' || t==='OL') {
+      let i=0; const pad='    '.repeat(depth);
+      return '\n\n'+[...n.children].filter(c=>c.tagName==='LI').map(li=>{
+        i++; const mark = t==='OL' ? (i+'. ') : '- ';
+        const own=[], sub=[];
+        [...li.childNodes].forEach(c => (c.nodeType===1 && (c.tagName==='UL'||c.tagName==='OL')) ? sub.push(blk(c,depth+1)) : own.push(c));
+        const txt = own.map(c => c.nodeType===1 && c.tagName==='P' ? inl(c).trim()+' ' : inl(c)).join('').replace(/\s+/g,' ').trim();
+        return pad+mark+txt+sub.join('').replace(/^\n+/,'\n').replace(/\n+$/,'');
+      }).join('\n')+'\n\n';
+    }
+    if (t==='TABLE') {
+      const rows=[...n.querySelectorAll('tr')].map(r=>[...r.children].map(cell));
+      if (!rows.length) return '';
+      const w=Math.max(...rows.map(r=>r.length));
+      rows.forEach(r=>{while(r.length<w) r.push('')});
+      return '\n\n'+['| '+rows[0].join(' | ')+' |', '|'+' --- |'.repeat(w)]
+        .concat(rows.slice(1).map(r=>'| '+r.join(' | ')+' |')).join('\n')+'\n\n';
+    }
+    if (t==='B'||t==='STRONG'||t==='I'||t==='EM'||t==='SPAN'||t==='A'||t==='CODE') return inl(n);
+    return kids();
+  }
+  return blk(el,0).replace(/[ \t]+\n/g,'\n').replace(/\n{3,}/g,'\n\n').trim();
+}"""
+
+
+def cmd_chat(b, url, out):
+    """Every turn of the chat -> JSON [{who, text|md, images}]. Gemini only renders replies near the
+    screen, so each turn is scrolled into view and read once its text has appeared."""
+    pg = page_of(b, url)
+    if busy(pg):
+        wait_done(pg)
+    sc = pg.locator("infinite-scroller").first
+    prev = -1
+    for _ in range(40):  # long chats load older turns as you scroll up
+        n = pg.locator("user-query, model-response").count()
+        if n == prev:
+            break
+        prev = n
+        if sc.count():
+            sc.evaluate("e => e.scrollTop = 0")
+        time.sleep(1.5)
+    turns = pg.locator("user-query, model-response")
+    res = []
+    for i in range(turns.count()):
+        t = turns.nth(i)
+        t.scroll_into_view_if_needed()
+        who = t.evaluate("e => e.tagName").lower()
+        if who == "user-query":
+            q = t.evaluate("""e => ({ text: [...e.querySelectorAll('.query-text-line')].map(l=>l.textContent.trim()).join('\\n').trim(),
+                                    images: e.querySelectorAll('img').length })""")
+            res.append({"who": "me", "text": q["text"], "images": q["images"]})
+            continue
+        mc = t.locator("message-content").first
+        md = ""
+        for _ in range(20):
+            if mc.count() and mc.evaluate("e => e.innerText.trim().length") > 0:
+                time.sleep(0.5)
+                md = mc.evaluate(MD_JS)
+                break
+            time.sleep(0.5)
+        if not md:
+            die("reply %d stayed empty after scrolling to it" % i, 5)
+        res.append({"who": "gemini", "md": md})
+    if not any(r["who"] == "gemini" for r in res):
+        die("no replies found in " + url, 5)
+    pathlib.Path(out).expanduser().write_text(json.dumps({"url": pg.url.split("?")[0], "turns": res}, ensure_ascii=False, indent=1))
+    print("saved %d turns (%d replies) -> %s" % (len(res), sum(r["who"] == "gemini" for r in res), out))
+
+
 def main():
     a = sys.argv[1:]
     if not a or a[0] in ("-h", "--help"):
@@ -252,7 +354,7 @@ def main():
         try:
             b = p.chromium.connect_over_cdp(CDP, timeout=5000)
         except Exception:
-            die("Study Chrome is not open — run open-study-chrome", 2)
+            die("Study Chrome is not open (or open with no window) — run open-study-chrome", 2)
         c, r = a[0], a[1:]
         if c == "status": cmd_status(b)
         elif c == "model": cmd_model(b, *r)
@@ -260,6 +362,7 @@ def main():
         elif c == "wait": cmd_wait(b, *r)
         elif c == "read": cmd_read(b, *(r if len(r) == 2 else [None, r[0]]))
         elif c == "ask": cmd_ask(b, *r)
+        elif c == "chat": cmd_chat(b, *r)
         else: die("unknown command " + c)
 
 
