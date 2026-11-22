@@ -22,6 +22,13 @@ kind of study (OG book chapter, lecture deck, OSCE skill station, Forensic, …)
 He can just say the topic + AirDrop photos: Claude sends to Gemini itself with `../tools/studychrome/gemini` (Neon High), he studies, says "study done", Claude collects ANKI + notes. Read `../tools/studychrome/README.md`.
 **"Study done"** → `../tools/studychrome/finish <chat URL> <name>` (whole chat → obsidia `Year 4/Child/Gemini/<name>.md` for offline re-study, ANKI → Anki app, INDEX → book index). Don't open obsidia for this — the script writes there. "Where is X in the book?" → `./book-index.py find child X` (index/CHILD-INDEX.md).
 
+## iPhone with Codex Cloud
+- Use the existing private `Johnlinux1/school-lectures` checkout. In the iPhone ChatGPT app, open **Codex**, select its Cloud environment, and type a request such as `studyprompt: Child — bronchiolitis, SAQ + SBA`.
+- Read ME.md and the latest LOG.md entries, then choose or tailor the right template. Keep Sky's own wording and append the current ANKI master as STEP 3 for a topic prompt. Run `./prompts/check.sh` from this folder and review the finished block with `prompts/REVIEW.md`. Log the request and what you gave.
+- Return the complete Gemini prompt in one code block in this chat. For a text-only request, have Gemini identify the chapter and printed pages from the photos Sky adds on his iPhone. Use `PAGE-MAP.md` for verified ranges and include only page numbers you can verify. Sky copies the block and attaches the photos in Gemini.
+- Cloud uses the repo's text files. The Mac Study Chrome profile, AirDrop, AnkiConnect and Obsidian export run through the Mac workflow above.
+- Commit only text template or log changes when publishing the Cloud work back to GitHub. Use a Cloud task branch. The existing Mac sync imports pushed branches once the Mac is online.
+
 
 ## Rules
 - 🔴 **Every topic prompt ends with STEP 3 — ANKI** (his rule, 19 Nov): paste the block of `prompts/ANKI-cards.md` (master) as the last step, triggered by typing ANKI. Fix cards in the master, then re-copy.

@@ -1,6 +1,6 @@
-#!/bin/zsh
+#!/bin/sh
 # CHECKPOINT before handing Sky any SBA prompt. Must end with ✅. Then walk REVIEW.md.
-cd "${0:A:h}"
+cd "$(dirname "$0")" || exit 1
 python3 build-sba.py || { echo "❌ build failed"; exit 1; }
 python3 - <<'PY'
 import glob, re, sys, importlib.util

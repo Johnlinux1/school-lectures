@@ -240,3 +240,6 @@
   `finish` does it first. Back-filled coma, viral, immunization. Projects stay separate: one pointer line per CLAUDE.md,
   map in `tools/studychrome/README.md`. Prompts unchanged.
 
+## 22 Nov 2026
+- Sky asked for `studyprompt` on his phone while the Mac sleeps. Added Cloud routing in the existing private repo and made `prompts/check.sh` portable. All 13 SBA blocks passed locally. Phone requests return the full Gemini block in Codex.
+
