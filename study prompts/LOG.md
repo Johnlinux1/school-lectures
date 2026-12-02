@@ -256,3 +256,5 @@
 
 - Sky asked for a searchable Study Chrome app in the Dock. Created the launcher for the study profile and pinned it.
 - Sky asked for eight revised “For this chat” lines to pair with the foundation-first master. Gave each topic a first-read starting point and its Telegram exam focus.
+
+- Sky shared p. 101 of Growth and Development and asked for a Gemini prompt to remember, understand and reason through child development. Gave one copy-ready prompt for the four milestone domains and basic emotional needs, with an age-by-age story, two-way retrieval, child vignettes and the ANKI master.
