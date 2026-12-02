@@ -243,3 +243,13 @@
 ## 22 Nov 2026
 - Sky asked for `studyprompt` on his phone while the Mac sleeps. Added Cloud routing in the existing private repo and made `prompts/check.sh` portable. All 13 SBA blocks passed locally. Phone requests return the full Gemini block in Codex.
 
+
+## 2 Dec 2026
+- Sky asked for a Gemini prompt for Forensic Volume 2 wounds Part 1. Gave one reusable prompt in four photo groups, with exact legal language, wound interpretation and mark-matched English answers.
+- Sky asked whether each numbered subsection needs a new Gemini chat. Clarified one chat for Chapter 7 Part 1, one subsection per sitting, with photos added as he goes.
+- Sky prefers focused fresh Gemini chats for wounds. Revised the chapter plan to one chat per related exam-question group, keeping comparisons together and identifying unmapped topics by their printed headings.
+- Sky asked for eight copy-ready “For…” lines to use above the same forensic master prompt. Supplied one per study chat, scoped to its exam questions.
+
+- Sky asked for first-read context before exam depth. Updated the forensic master to v2 for all eight topic lines, with a connected foundation-first explanation.
+
+- Sky asked to open the study browser. Opened Study Chrome and verified the Gemini tab.

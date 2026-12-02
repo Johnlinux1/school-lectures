@@ -77,3 +77,5 @@ Each line: what's true · where it came from. Update it when he teaches you some
 - One whole block. Never "add this line here".
 - Page numbers only in the book checklist after the story — never inside the explanation.
 - Mnemonics: give the FAMOUS ones (he asked, 18 Nov) inside the story; never invent — Gemini forced "CARS" for PMTCT. *(2 Nov)*
+
+- 2 Dec: For a first read of forensic medicine, Sky wants a sense of the whole selected section and its vocabulary before the detailed exam questions.
