@@ -253,3 +253,5 @@
 - Sky asked for first-read context before exam depth. Updated the forensic master to v2 for all eight topic lines, with a connected foundation-first explanation.
 
 - Sky asked to open the study browser. Opened Study Chrome and verified the Gemini tab.
+
+- Sky asked for a searchable Study Chrome app in the Dock. Created the launcher for the study profile and pinned it.
