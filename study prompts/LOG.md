@@ -255,3 +255,4 @@
 - Sky asked to open the study browser. Opened Study Chrome and verified the Gemini tab.
 
 - Sky asked for a searchable Study Chrome app in the Dock. Created the launcher for the study profile and pinned it.
+- Sky asked for eight revised “For this chat” lines to pair with the foundation-first master. Gave each topic a first-read starting point and its Telegram exam focus.
