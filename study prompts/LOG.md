@@ -258,3 +258,6 @@
 - Sky asked for eight revised “For this chat” lines to pair with the foundation-first master. Gave each topic a first-read starting point and its Telegram exam focus.
 
 - Sky shared p. 101 of Growth and Development and asked for a Gemini prompt to remember, understand and reason through child development. Gave one copy-ready prompt for the four milestone domains and basic emotional needs, with an age-by-age story, two-way retrieval, child vignettes and the ANKI master.
+
+## 5 Dec 2026
+- Sky asked for a fun Myanmar preview of Grade 12 Biology Chapter 1 (pp. 1–5) to tell his younger brother, using his study-prompt style. Gave a linked spoken explanation in Codex after checking the ChatGPT model comparison.
