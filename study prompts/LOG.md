@@ -261,3 +261,4 @@
 
 ## 5 Dec 2026
 - Sky asked for a fun Myanmar preview of Grade 12 Biology Chapter 1 (pp. 1–5) to tell his younger brother, using his study-prompt style. Gave a linked spoken explanation in Codex after checking the ChatGPT model comparison.
+- Sky said the organization example jumped topics and matter, Archaea, and Eukarya needed grounding. Rewrote the spoken preview around one rice plant and defined each of those terms where it enters the story.

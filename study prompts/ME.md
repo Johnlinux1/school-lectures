@@ -79,3 +79,4 @@ Each line: what's true · where it came from. Update it when he teaches you some
 - Mnemonics: give the FAMOUS ones (he asked, 18 Nov) inside the story; never invent — Gemini forced "CARS" for PMTCT. *(2 Nov)*
 
 - 2 Dec: For a first read of forensic medicine, Sky wants a sense of the whole selected section and its vocabulary before the detailed exam questions.
+- 5 Dec: In a casual first look at Grade 12 biology, Sky wanted one example carried through the explanation. Show why an example belongs, and explain a new term through something concrete before using it in a summary or classification.
