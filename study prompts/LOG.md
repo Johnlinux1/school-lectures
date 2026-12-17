@@ -265,3 +265,6 @@
 
 ## 8 Dec 2026
 - Sky asked for one reusable forensic medicine prompt he can personalize directly in Gemini. Gave a foundation-first Myanmar tutor prompt with an optional free-form focus, exact English wording, TEST and ANKI.
+
+## 16 Dec 2026
+- Sky asked for a Gemini prompt for Mom's math presentation/paper using his study prompt project style. Created `prompts/MOM-math-presentation.md` v1 (warm spoken Myanmar, flow-state cause→effect story, concrete examples, bridges, Burmese phonetic pronunciation for hard English math terms, simple English speaking lines, comparison tables, subtle math traps, and professor Q&A; no private paper data stored in repo).
