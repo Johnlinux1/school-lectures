@@ -268,3 +268,6 @@
 
 ## 16 Dec 2026
 - Sky asked for a Gemini prompt for Mom's math presentation/paper using his study prompt project style. Created `prompts/MOM-math-presentation.md` v1 (warm spoken Myanmar, flow-state cause→effect story, concrete examples, bridges, Burmese phonetic pronunciation for hard English math terms, simple English speaking lines, comparison tables, subtle math traps, and professor Q&A; no private paper data stored in repo).
+
+## 17 Dec 2026
+- Sky asked for his Forensic study prompt for Law and Law Courts. Gave a copy-ready Gemini prompt using one doctor-to-court example, spoken Myanmar teaching, exact English wording from his photos, a book check, TEST, and Anki.
