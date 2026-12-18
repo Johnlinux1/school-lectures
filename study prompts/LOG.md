@@ -271,3 +271,4 @@
 
 ## 17 Dec 2026
 - Sky asked for his Forensic study prompt for Law and Law Courts. Gave a copy-ready Gemini prompt using one doctor-to-court example, spoken Myanmar teaching, exact English wording from his photos, a book check, TEST, and Anki.
+- Sky shared the forensic prompt upgrade he developed while studying. Updated the local Law and Law Courts prompt to v2 with day-to-day Myanmar, no “နော်”, first-use abbreviation expansions and plain Myanmar term explanations, and the strict English exam material. Recorded the teaching preferences in ME.md.

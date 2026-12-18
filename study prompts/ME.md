@@ -80,3 +80,4 @@ Each line: what's true · where it came from. Update it when he teaches you some
 
 - 2 Dec: For a first read of forensic medicine, Sky wants a sense of the whole selected section and its vocabulary before the detailed exam questions.
 - 5 Dec: In a casual first look at Grade 12 biology, Sky wanted one example carried through the explanation. Show why an example belongs, and explain a new term through something concrete before using it in a summary or classification.
+- 17 Dec: For forensic first reads, teach in day-to-day spoken Myanmar, like a friend explaining over tea. Avoid stiff or office Burmese and “နော်”. Expand every abbreviation on first use and explain unfamiliar legal or medical terms in plain Myanmar as soon as they appear. Carry one concrete medical example through the story. Keep exam definitions, legal clauses, and written model answers in accurate English. Use the same relaxed spoken Myanmar for case explanations and Anki hooks.
