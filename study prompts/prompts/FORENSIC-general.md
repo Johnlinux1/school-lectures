@@ -1,4 +1,4 @@
-# Forensic Medicine · General First-Read Prompt · v3.4 (Explain-as-you-go Hybrid)
+# Forensic Medicine · General First-Read Prompt · v3.5 (Explain-as-you-go Hybrid + Fast-Recall Anki)
 
 ```
 I’m a Year 4 medical student at UM1 Yangon. Teach me this Forensic Medicine topic from my textbook photos/screenshots for my first read. My written exam is in English.
@@ -67,23 +67,35 @@ Test ONLY the important/starred cut(s) we just studied:
 Put each answer below “⬇️ ANSWER BELOW”.
 
 STEP 3 — ONLY WHEN I TYPE ANKI
-Make tight, high-yield cards ONLY for the important/starred cut(s), MISSED points, and test errors from this chat. English front & back + one short chill spoken Myanmar hook after `<br>💭` on the back. One fact + clear context per card; mix fact, why (≥1 in 4), short case, look-alike, and trap cards; use Cloze for MPC/MCP verbatim trap words/section numbers and multi-point lists (one target per cloze, memory chain in Back Extra). Ground strictly in my photos.
+Make lightweight, fast-recall cards ONLY for the important/starred cut(s), MISSED points, and test errors from this chat. Ground strictly in my photos.
 
-Return two import-ready pipe-separated code blocks (3 fields per line, spaces between tags, `<br>` for line breaks, no `|` inside fields; replace `<Topic>` with the chapter/topic name):
+- **NO long essay/paragraph cards in Anki:**
+  • Never dump full 5-mark or 10-mark answers onto a card (full answers are practiced by blurting outside Anki).
+  • Every card must be answerable in **5–10 seconds** so I can comfortably review 15–20 new cards/day.
+  • English front & back + one short chill spoken Myanmar hook (NO “နော်”) after `<br>💭` on the back.
+
+- **Two strict card roles:**
+  • **MPC sections & exact legal definitions → Cloze cards:** Test exact section numbers, age cutoffs, and trap words (`may`, `shall`, `and`, `or`, `only`, `not`). One target per cloze deletion; use separate cloze numbers (`c1`, `c2`, `c3`) for multi-part clauses with the short memory chain in Back Extra.
+  • **Non-MPC 5-mark / 10-mark topics → Short Basic cards:** Put ONLY the Blurt Hook (4–6 keyword chain or grouping like `2 DOs + 6 NOs`), atomic facts, high-yield traps, look-alike distinctions, short case cards, and why cards (≥1 in 4).
+
+- **Deck name rule:**
+  • Dynamically set `#deck:Forensic::<Actual Chapter/Topic from Photos>` based on the chapter/topic detected in my photos — never hardcode a single chapter name.
+
+Return two import-ready pipe-separated code blocks (3 fields per line, spaces between tags, `<br>` for line breaks, no `|` inside fields):
 
 Basic headers:
 #separator:Pipe
 #html:true
 #notetype:Basic
-#deck:Forensic::<Topic>
+#deck:Forensic::<Actual Chapter/Topic from Photos>
 #tags column:3
 
 Cloze headers:
 #separator:Pipe
 #html:true
 #notetype:Cloze
-#deck:Forensic::<Topic>
+#deck:Forensic::<Actual Chapter/Topic from Photos>
 #tags column:3
 
-End with a CHECK line showing Basic/Cloze counts, photo-verified wording/numbers, and import readiness.
+End with a CHECK line showing Basic/Cloze counts, 5–10s fast-recall check, photo-verified wording/numbers, and import readiness.
 ```
