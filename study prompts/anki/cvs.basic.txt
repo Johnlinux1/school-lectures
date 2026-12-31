@@ -1,0 +1,37 @@
+#separator:Pipe
+#html:true
+#notetype:Basic
+#deck:Child::CVS
+#tags column:3
+CHD: What is the commonest congenital heart disease overall?|Ventricular Septal Defect (VSD) — 25% of all CHDs<br>💭 CHD အားလုံးထဲမှာ VSD က 25% နဲ့ အဖြစ်အများဆုံးပဲ|chd vsd HY
+CHD: What is the commonest cyanotic congenital heart disease?|Tetralogy of Fallot (TOF)<br>💭 ပြာတဲ့အုပ်စု (cyanotic) ထဲမှာ TOF က အဖြစ်အများဆုံး|chd tof HY
+CHD: D-TGA vs TOF — the ONE feature that tells them apart by timing?|D-TGA: central cyanosis at birth; TOF: cyanosis later in 1st year<br>💭 D-TGA က မွေးမွေးချင်းပြာတယ်၊ TOF က ပထမ ၁ နှစ်အတွင်း နောက်ပိုင်းမှ ပြာတယ်|chd lookalike HY
+VSD: Why does blood shunt from left to right in VSD?|LV pressure is higher than RV pressure during systole<br>💭 နှလုံးညှစ်ချိန်မှာ LV ဖိအားက RV ထက် အများကြီးမြင့်လို့ ဘယ်ကညာကို ပန်းထွက်တယ်|vsd why HY
+VSD: Which cardiac chamber develops volume overload in VSD, and why?|Left ventricle, because excess pulmonary blood returns to LA and LV<br>💭 RV ထဲဝင်ပေမဲ့ အဆုတ်ကနေ သွေးပိုတွေ LA/LV ကို ပြန်ဝင်လာလို့ LV ပဲ volume overload ဖြစ်တယ်|vsd why HY
+VSD: What is the most common anatomical type of VSD overall?|Perimembranous VSD (75–80%)<br>💭 Membranous အုပ်စုထဲက Perimembranous က 75–80% နဲ့ အများဆုံး|vsd HY
+VSD: What is the most common type of VSD in Asian populations?|Subpulmonary (outlet / doubly committed subarterial) VSD<br>💭 အာရှသားတွေမှာ Subpulmonary VSD အဖြစ်အများဆုံးမို့ MCQ အရမ်းမေးတယ်|vsd HY
+VSD: Classic murmur of Small VSD and where is it best heard?|Loud, harsh, blowing pansystolic murmur at lower left sternal border<br>💭 အပေါက်သေးလေ ပန်းထွက်အားပြင်းလေမို့ ဘယ်ရင်ညွန့်ရိုးအောက်မှာ ကျယ်ကျယ်ကြားရတယ်|vsd HY
+VSD: Why is the murmur louder in a Small VSD than a Large VSD?|A smaller hole creates a tighter, higher-pressure jet<br>💭 ရေပိုက်ခေါင်းကို လက်နဲ့ဖိထားသလို အပေါက်ကျဉ်းလေ အရှိန်ပြင်းပြီး အသံကျယ်လေ|vsd why HY
+VSD: Why is a VSD murmur NOT audible during the first few days of life?|Pulmonary arterial and RV pressures are still high at birth<br>💭 မွေးမွေးချင်း အဆုတ်ဖိအားမြင့်နေသေးလို့ LV နဲ့ RV ဖိအား သိပ်မကွာသေးဘူး|vsd why HY
+VSD: Small VSD vs Large VSD — murmur character?|Small VSD: loud and harsh; Large VSD: less harsh and more blowing<br>💭 အပေါက်ကြီးရင် RV ဖိအားတက်လာလို့ အသံက ပျော့ပြီး blowing ပိုဖြစ်သွားတယ်|vsd lookalike HY
+VSD: Why does Large VSD cause repeated chest infections?|Excess left-to-right blood flow floods the lungs, making them congested<br>💭 အဆုတ်ထဲ သွေးတွေရေလျှံသလို ဝင်နေတော့ အဆုတ်စိုစွတ်ပြီး ခဏခဏပိုးဝင်တယ်|vsd why HY
+VSD: Why does Large VSD cause a mid-diastolic murmur (MDM) at the apex?|Increased blood flow across the mitral valve<br>💭 Mitral stenosis ကြောင့်မဟုတ်ဘူး၊ အဆုတ်ကပြန်လာတဲ့ သွေးပိုတွေ mitral valve ကို ဖြတ်စီးလို့|vsd why HY
+VSD: What does an increased P2 (pulmonary component of S2) indicate in Large VSD?|Pulmonary hypertension<br>💭 အဆုတ်သွေးကြောဖိအားတက်လာလို့ pulmonary valve ပြန်ပိတ်တဲ့အသံ ကျယ်လာတာ|vsd HY
+VSD: 8-week-old baby with dyspnea, recurrent chest infections, FTT, heaving apex, and blowing PSM at LLSB. Diagnosis?|Large VSD (not Small VSD)<br>💭 6–10 weeks မှာ PVR ကျပြီး HF/infection ဝင်တာက Large VSD ရဲ့ classic ပုံစံ|vsd vignette HY
+VSD: What does Doppler Echocardiogram measure in VSD?|Pressure gradient across the defect and pulmonary arterial pressure<br>💭 2D က အပေါက်အရွယ်နဲ့နေရာကြည့်တယ်၊ Doppler က ဖိအားနဲ့ PAH ကို တိုင်းတယ်|vsd HY
+VSD: When is cardiac catheterization indicated in VSD?|Only in suspected PVOD as a preoperative assessment<br>💭 လူတိုင်းမလုပ်ဘူး၊ PVOD သံသယရှိမှ Qp:Qs နဲ့ PVR တိုင်းဖို့ လုပ်တယ်|vsd HY
+VSD: Highest spontaneous closure rate vs NEVER closes spontaneously?|Muscular (80%) highest; Inlet / AV canal type never closes<br>💭 Muscular က 80% ပိတ်တယ်၊ Inlet ကတော့ ဘယ်တော့မှ အလိုလိုမပိတ်ဘူး|vsd lookalike HY
+VSD: Why does Eisenmenger syndrome cause central cyanosis?|PVOD reverses the shunt right-to-left, sending deoxygenated blood systemically<br>💭 ညာဘက်ဖိအားက ဘယ်ထက်မြင့်သွားလို့ သွေးညစ်တွေ တစ်ကိုယ်လုံးထဲ ပြောင်းပြန်စီးကုန်တယ်|vsd why HY
+VSD: Must-know management of an asymptomatic Small VSD?|Reassurance, no physical activity restriction, and long-term follow-up<br>💭 ဘာမှမပိတ်ပင်ဘူး၊ အလိုလိုပိတ်မလား ပုံမှန်ပြန်ပြခိုင်းရုံပဲ|vsd HY
+VSD: Why is Eisenmenger syndrome a contraindication to VSD surgical closure?|The defect acts as a pop-off valve for the high-pressure RV<br>💭 သွားပိတ်လိုက်ရင် ဖိအားအရမ်းများနေတဲ့ RV ချက်ချင်းပျက်စီးသွားနိုင်လို့ လုံးဝမခွဲရဘူး|vsd why HY outside
+PDA: Exact anatomical location of Patent Ductus Arteriosus?|Between aorta (distal to left subclavian artery) and pulmonary artery bifurcation<br>💭 Left subclavian artery အလွန် aorta နဲ့ PA ခွဆုံကြားမှာ ဆက်နေတယ်|pda HY
+PDA: Two classic risk factors for PDA?|Preterm babies and maternal rubella infection<br>💭 လမစေ့ကလေးနဲ့ အမေ rubella ဖြစ်ထားရင် PDA ကို တန်းစဉ်းစားမယ်|pda HY
+PDA: Why is a PDA murmur continuous throughout systole and diastole?|Aortic pressure exceeds pulmonary arterial pressure in both phases<br>💭 Aorta ဖိအားက systole ရော diastole ပါ မြင့်နေလို့ တစ်ချိန်လုံး မရပ်မနားစီးတယ်|pda why HY
+PDA: Classic murmur of PDA, its site, and radiation?|Continuous machinery murmur at 2nd left ICS, radiating to left clavicle and back<br>💭 ဘယ်နံရိုးကြား ၂ နေရာမှာ စက်သံလိုကြားပြီး ညှပ်ရိုးနဲ့ ကျောဘက်ပျံ့တယ်|pda HY
+PDA: Why does Large PDA cause a collapsing pulse and wide pulse pressure?|Blood rapidly leaks from aorta into PA during diastole, dropping diastolic BP<br>💭 Diastole မှာ သွေးတွေ PA ထဲ အမြန်ထွက်သွားလို့ diastolic BP ထိုးကျပြီး pulse pressure ကျယ်သွားတယ်|pda why HY outside
+PDA: Preterm baby with collapsing pulse, wide pulse pressure, and continuous murmur at 2nd left ICS. Diagnosis?|Large PDA (not VSD)<br>💭 Collapsing pulse နဲ့ continuous machinery murmur က Large PDA ရဲ့ အမှတ်အသား|pda vignette HY
+PDA: Why does Eisenmenger syndrome in PDA cause differential cyanosis?|Shunt enters aorta distal to left subclavian artery, cyanosing only lower limbs<br>💭 သွေးညစ်တွေက လက်ကိုသွားတဲ့သွေးကြောအောက်ကနေ ဝင်လို့ ခြေထောက်ပဲ ပြာတယ်|pda why HY
+PDA: Child with SpO2 96% in upper limbs and 79% in lower limbs. Diagnosis?|PDA with Eisenmenger syndrome (not VSD Eisenmenger)<br>💭 လက်ကပုံမှန်ဖြစ်ပြီး ခြေထောက်အောက်ဆီဂျင်ကျတာ (differential cyanosis) က PDA Eisenmenger ပဲ|pda vignette HY
+VSD vs PDA: Key difference in Eisenmenger cyanosis?|VSD: generalized central cyanosis; PDA: differential cyanosis (lower limbs)<br>💭 VSD က တစ်ကိုယ်လုံးပြာတယ်၊ PDA က ခြေထောက်ပဲ ပြာတယ်|vsd pda lookalike HY
+PDA: Why is elective closure done for asymptomatic PDA after 3 months?|To prevent long-term complications (IE, Eisenmenger syndrome)<br>💭 3 months ကျော်ရင် အလိုလိုမပိတ်တော့လို့ နောက်ဆက်တွဲဆိုးကျိုးတွေ ကာကွယ်ဖို့ ပိတ်ရတယ်|pda why HY
+Asymptomatic Small VSD vs Asymptomatic PDA (>3 months) — management?|Small VSD: follow-up; PDA >3 months: elective transcatheter device closure<br>💭 Small VSD ကို စောင့်ကြည့်တယ်၊ PDA 3 months ကျော်ရင်တော့ device နဲ့ ပိတ်ပစ်တယ်|vsd pda lookalike HY

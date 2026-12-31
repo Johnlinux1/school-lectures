@@ -1,0 +1,21 @@
+#separator:Pipe
+#html:true
+#notetype:Cloze
+#deck:Child::CVS
+#tags column:3
+Common acyanotic CHDs (left-to-right shunt) are {{c1::VSD}}, {{c2::PDA}}, and {{c3::ASD}}.|💭 မပြာတဲ့အုပ်စု ၃ ခု — VSD က အဖြစ်အများဆုံး|chd HY
+Common cyanotic CHDs are {{c1::TOF}} (commonest) and {{c2::D-TGA}}.|💭 ပြာတဲ့အုပ်စု ၂ ခု — D-TGA မွေးမွေးချင်းပြာ၊ TOF နောက်ပိုင်းမှပြာ|chd HY
+In VSD, the murmur is not audible at birth and usually appears at {{c1::6–10 weeks}} of age.|💭 6–10 weeks ရောက်မှ အဆုတ်ဖိအားကျသွားလို့ murmur စကြားရတယ်|vsd HY
+Symptoms of Large VSD (starting around 6–10 weeks): {{c1::dyspnea}}, {{c2::repeated chest infection}}, {{c3::feeding difficulties}}, {{c4::poor growth / failure to thrive}}, and {{c5::heart failure}}.|🧠 6–10 wks PVR drop → Lung flood (dyspnea/infection) → FTT → HF<br>💭 အဆုတ်ရေလျှံလို့ မော၊ ပိုးဝင်၊ နို့မစို့နိုင်၊ မကြီးထွားဘဲ HF ဝင်တယ်|vsd HY
+In Large VSD, an apical mid-diastolic murmur (MDM) indicates a pulmonary-to-systemic flow ratio (Qp:Qs) of {{c1::≥ 2:1}}.|💭 Mitral valve ကို သွေးဖြတ်စီး ၂ ဆနဲ့အထက် များနေပြီဆိုတဲ့ အဓိပ္ပာယ်|vsd HY
+Large VSD Chest X-ray shows {{c1::cardiomegaly (LV enlargement)}} and {{c2::plethoric lung fields (increased pulmonary vascular markings)}}.|💭 LV ကြီးပြီး အဆုတ်ထဲ သွေးကြောတွေ ပြည့်နေတယ်|vsd HY
+Large VSD ECG shows {{c1::LV enlargement}} and, in pulmonary hypertension, a {{c2::tall "P" wave}}.|💭 Small VSD ဆိုရင် CXR ရော ECG ပါ ပုံမှန်ပဲ|vsd HY
+Complications of VSD: {{c1::heart failure}}, {{c2::infective endocarditis}}, {{c3::acquired infundibular narrowing}}, {{c4::acquired aortic regurgitation}}, {{c5::PAH / PVOD}}, and {{c6::Eisenmenger syndrome}}.|🧠 HF & IE → Infundibular narrowing & AR → PAH/PVOD → Eisenmenger<br>💭 VSD SAQ မှာ အရမ်းမေးတတ်တဲ့ complication 6 ခု|vsd HY
+TRAP: Even if a VSD is {{c1::small}}, surgical closure is indicated if {{c2::acquired aortic regurgitation}} develops.|💭 Aortic valve မပျက်စီးအောင် အပေါက်သေးလည်း ချက်ချင်းခွဲပိတ်ရတယ်|vsd trap HY
+Main surgical indications for VSD: uncontrolled {{c1::heart failure (at any age)}}, {{c2::PAH}}, Qp:Qs {{c3::> 1.5:1}}, {{c4::acquired aortic regurgitation}}, and {{c5::acquired infundibular narrowing}}.|🧠 HF → PAH → Qp:Qs>1.5 → AR → Infundibular narrowing<br>💭 ဒီ ၅ ချက်ထဲက တစ်ခုခုရှိရင် ခွဲဖို့လိုတယ်|vsd HY
+Contraindications to VSD surgical closure are {{c1::severe PVOD}} and {{c2::Eisenmenger syndrome}}.|💭 သွေးပြောင်းပြန်စီးနေပြီဆိုရင် လုံးဝမခွဲရတော့ဘူး|vsd trap HY
+PDA is the {{c1::second}} commonest CHD, accounting for {{c2::8–10%}} of all CHDs.|💭 VSD (25%) ပြီးရင် PDA (8–10%) က ဒုတိယအဖြစ်အများဆုံး|pda HY
+Large PDA causes a wide pulse pressure, defined as systolic minus diastolic BP {{c1::≥ 40 mmHg}}.|💭 Diastolic BP ထိုးကျသွားလို့ pulse pressure 40 နဲ့အထက် ကျယ်နေတယ်|pda HY
+Complications of PDA: {{c1::heart failure}}, {{c2::infective endocarditis}}, {{c3::Eisenmenger syndrome (differential cyanosis)}}, {{c4::pulmonary/systemic embolism}}, {{c5::ductus thrombosis with paradoxical emboli}}, {{c6::ductus calcification}}, and {{c7::ductus/PA aneurysm}}.|🧠 HF & IE → Eisenmenger (Diff cyanosis) → Embolism/Thrombosis → Calcification/Aneurysm<br>💭 PDA SAQ အတွက် complication list|pda HY
+In symptomatic preterm newborns (< {{c1::34 weeks}} gestation), PDA can be closed medically with {{c2::Ibuprofen, Indomethacin, or Paracetamol}} (best used ≤ {{c3::2 weeks}}, effective ≤ {{c4::6 weeks}}).|💭 လမစေ့ကလေးမှာ ဆေးနဲ့ပိတ်လို့ရတယ်၊ မရမှ surgical ligation လုပ်တယ်|pda HY
+In infants and children, an asymptomatic PDA is observed until {{c1::3 months}} of age, after which {{c2::elective percutaneous transcatheter device closure}} is done.|💭 Small VSD နဲ့ မတူဘူး — 3 months ကျော်ရင် လက္ခဏာမရှိလည်း ပိတ်ရတယ်|pda trap HY

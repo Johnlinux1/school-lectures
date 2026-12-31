@@ -1,0 +1,16 @@
+#separator:Pipe
+#html:true
+#notetype:Cloze
+#deck:Forensic::Sexual Offences
+#tags column:3
+MPC Section {{c1::375}} defines the offence of Rape.|Definition = 375; Punishments = 376.<br>💭 ၃၇၅ က အဓိပ္ပာယ်ဖွင့်ဆိုချက်၊ ၃၇၆ က ပြစ်ဒဏ်။|rape mpc375 cloze
+MPC Section 375 (Thirdly): With her consent, when her consent has been given by fear of {{c1::death, or of hurt}}.|Exact trap word: "or" (not "and").<br>💭 သေစေမယ် ဒါမှမဟုတ် နာကျင်စေမယ် (fear of death OR of hurt)။|rape mpc375 cloze
+MPC Section 375 (Fifthly): With or without her consent when she is under {{c1::sixteen}} year of age.|Amended in 2016.<br>💭 Rape ခွင့်ပြုချက် အသက်ကန့်သတ်ချက်က ၁၆ နှစ်အောက်။|rape mpc375 cloze age_cutoff
+MPC Section 375 Explanation: {{c1::Penetration}} is sufficient to constitute the sexual intercourse necessary to the offence of rape.|No depth, hymen rupture, or ejaculation required.<br>💭 ထိုးသွင်းဝင်ရောက်ရုံ (penetration) နဲ့တင် လုံလောက်တယ်။|rape mpc375 cloze
+MPC Section 375 Exception: Sexual intercourse by a man with his own wife, the wife not being under {{c1::fifteen}} years of age, is not rape.|Amended in 2016. Wife ≥15 yrs = NOT rape.<br>💭 ကိုယ့်မယား ၁၅ နှစ်နဲ့အထက်ဆိုရင် rape မမြောက်ဘူး။|rape mpc375 cloze age_cutoff
+MPC Section {{c1::376}} (Amended in 2019) states the punishments for Rape.|Sub-sections: (1) General, (2) Marital ≥12, (3) Child <12.<br>💭 ပြစ်ဒဏ်ပုဒ်မ ၃၇၆ (2019 ပြင်ဆင်ချက်)။|rape mpc376 cloze
+MPC Section 376(1) (General rape): Imprisonment for {{c1::twenty years}}, OR imprisonment of either description up to {{c2::ten years}}, {{c3::and}} shall also be liable to fine.|Chain: 20 yrs OR ≤10 yrs AND fine. Trap: "and" (mandatory fine).<br>💭 ပုံမှန် rape မှာ ထောင်ဒဏ်အပြင် ငွေဒဏ်ပါ AND နဲ့ မဖြစ်မနေ တွဲချရတယ်။|rape mpc376 cloze trap
+MPC Section 376(2) (Marital rape, wife NOT under {{c1::twelve}} years): Imprisonment of either description up to {{c2::two years}}, {{c3::or with fine, or with both}}.|Chain: Wife 12 to <15 yrs → ≤2 yrs OR fine OR both.<br>💭 မယား ၁၂ နှစ်အောက်မဟုတ်ရင် ၂ နှစ်အထိ ဒါမှမဟုတ် ငွေဒဏ် ဒါမှမဟုတ် နှစ်ရပ်လုံး။|rape mpc376 cloze age_cutoff
+MPC Section 376(3) (Child rape, woman under {{c1::twelve}} years): {{c2::Imprisonment for life}}, or imprisonment for a term of {{c3::twenty years}}.|Chain: <12 yrs → Life OR 20 yrs (no fine mentioned).<br>💭 ၁၂ နှစ်အောက်ကလေးဆို တစ်သက်တစ်ကျွန်း ဒါမှမဟုတ် နှစ် ၂၀ (ငွေဒဏ်မပါဘူး)။|rape mpc376 cloze age_cutoff
+Under MPC Section {{c1::10}}, 'man' is a male human being of any age and 'woman' is a female human being of any age.|Applies regardless of age.<br>💭 ယောက်ျား/မိန်းမ အဓိပ္ပာယ်ဖွင့်ဆိုချက်က MPC Section 10။|rape mpc10 cloze
+Consent given by a woman of unsound mind is not a valid consent under MPC Section {{c1::90}}.|State of idiocy incapable of expressing consent or dissent.<br>💭 စိတ်မနှံ့သူရဲ့ ခွင့်ပြုချက် အကျုံးမဝင်တာက MPC Section 90။|rape consent mpc90 cloze
